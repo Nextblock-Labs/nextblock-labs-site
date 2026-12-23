@@ -1,3 +1,8 @@
 
 # Holds paths to private vault files — never publish (public repo)
 CLAUDE.md
+
+# Never published: designs, reports, archives
+design-reference/
+LATEST REPORT*.md
+*.tgz
