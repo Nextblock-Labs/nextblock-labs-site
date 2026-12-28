@@ -175,6 +175,8 @@ void main() {
   // in the cube, each outside side shows a page of the visitor's website
   vec3 side = max(vec3(0.), vSelf * sign(vHome)) * step(.8, abs(vHome));
   float most = max(side.x, max(side.y, side.z));
+  // the closed cube has no inside: a hidden face showing through a join would draw a thin dark line
+  if (uBurst < .5 && vLoose < .001 && vTravel < .001 && most < .01) discard;
   if (uBurst < .5 && most > .3 && vTravel < .5) {
     int f; vec2 t;
     if (side.z >= most) { f = vHome.z > 0. ? 0 : 2; t = vec2(vHome.z > 0. ? vLocal.x : -vLocal.x, vLocal.y); }

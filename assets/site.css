@@ -30,6 +30,8 @@ a:hover{color:#fff}
 .logo{display:flex;align-items:center;min-height:44px}
 .logo img{width:122px}
 .nav{display:none}
+/* hidden until the new Hungarian page is ready: take "hidden" off the two .lang lines in each English page */
+.lang[hidden]{display:none!important}
 .lang{display:flex;align-items:center;gap:2px;font-weight:600}
 .lang a{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;color:inherit;text-decoration:none}
 .lang a[aria-current]{color:var(--mint);text-decoration:underline;text-decoration-thickness:2px}
@@ -152,8 +154,8 @@ figcaption{margin-top:8px;font-size:15px;color:var(--quiet)}
 #tnb .answer img{aspect-ratio:16/9;object-position:0 0}#whyora .answer img{aspect-ratio:16/9;object-position:0 100%}
 .now{margin-top:22px}
 .now p{margin-bottom:8px;color:var(--pale);font-weight:650}
-.now img{width:100%;border-radius:14px;box-shadow:0 20px 40px #0009;transition:box-shadow .4s}
-.changed .now img,.changed .shot picture{box-shadow:0 0 0 3px var(--mint),0 0 60px #5eead499}
+.now img{width:100%;border-radius:14px;box-shadow:0 20px 40px #0009}
+.changed .shot picture{box-shadow:0 0 0 3px var(--mint),0 0 60px #5eead499}
 #carol.changed .shot picture{box-shadow:0 0 0 1px #ffffff29}
 .full{margin-top:14px}
 .full .btn{min-height:44px;padding:0;border:0;color:var(--pale);font-size:17px;text-decoration:underline;text-underline-offset:5px}
@@ -439,36 +441,49 @@ h2{font-size:clamp(56px,6.4vw,92px);line-height:.94;letter-spacing:-.05em}
 .nav{font-size:15px;gap:0}
 }
 
-/* the whole kit phone beside the cube. --u is one unit of the kit drawing (410 wide, 740 tall) */
-@media(min-width:1200px) and (min-height:760px){
-.hero{--u:clamp(.74px,calc((100svh - 160px - var(--strip))/843),1.1px);--row:calc(54*var(--u));grid-template:"words remote cube" minmax(0,1fr) "book remote cube" minmax(0,.323fr)/auto auto minmax(0,1fr);gap:30px 28px;padding-top:80px;padding-bottom:74px}
+/* every computer window from 1024 wide: words, remote, cube, side by side, all on the first screen. The remote is the short one */
+@media(min-width:1024px){
+.hero{--row:clamp(46px,8svh,58px);grid-template:". remote cube" minmax(0,1fr) "words remote cube" auto "book remote cube" auto ". remote cube" minmax(0,1fr)/auto clamp(312px,26vw,380px) minmax(0,1fr);gap:0 clamp(18px,2vw,30px);min-height:max(500px,calc(100svh - var(--strip)));padding-top:80px;padding-bottom:20px}
+.hero h1{font-size:min(5.2vw,10.5svh,104px)}
+.promise{margin-top:min(16px,2svh);font-size:clamp(23px,min(2.5vw,4.4svh),46px)}
+.lead{margin-top:min(10px,1.4svh)}
+.from{margin-top:min(26px,2.8svh)}
+.remote{align-self:center;translate:0 8px}
+.hero .cube{align-self:center;width:100%;height:auto;max-width:min(520px,62svh);max-height:none;margin:0 auto}
+.hero .book{margin-top:min(30px,3.6svh)}
+}
+/* and the whole kit phone when the window is tall enough for it. --u is one unit of the kit drawing (410 wide, 740 tall) */
+@media(min-width:1200px) and (min-height:870px){
+.hero{--u:clamp(.81px,min(calc((100svh - 160px - var(--strip))/843),6.15vw/100),1.1px);--row:max(46px,calc(54*var(--u)));grid-template:"words remote cube" minmax(0,1fr) "book remote cube" minmax(0,.323fr)/auto auto minmax(0,1fr);gap:30px 28px;padding-top:80px;padding-bottom:74px}
 .words{padding-right:2px}
 .hero .cube{width:88%;height:auto;max-width:520px;max-height:none;margin:0 auto}
-.remote{align-self:center;display:flex;flex-direction:column;width:calc(410*var(--u));height:calc(740*var(--u));padding:0;border:calc(10*var(--u)) solid #050f10;border-radius:calc(54*var(--u));box-shadow:0 0 0 1.5px #4a8a84,0 40px 80px #000b;overflow:hidden}
+.hero h1{font-size:clamp(50px,5.4vw,104px)}
+.promise{margin-top:16px;font-size:clamp(25px,2.5vw,46px)}.lead{margin-top:10px}.from{margin-top:26px}.hero .book{margin-top:0}
+.remote{translate:none;display:flex;flex-direction:column;width:calc(410*var(--u));height:calc(740*var(--u));padding:0;border:calc(10*var(--u)) solid #050f10;border-radius:calc(54*var(--u));box-shadow:0 0 0 1.5px #4a8a84,0 40px 80px #000b;overflow:hidden}
 .r-try{display:none}
 .r-full{display:block}
 .r-head{display:flex;align-items:center;gap:calc(12*var(--u));padding:calc(20*var(--u)) calc(24*var(--u)) 0}
 .r-av{flex:none;display:grid;place-items:center;width:calc(44*var(--u));height:calc(44*var(--u));border-radius:50%;background:var(--accent,var(--mint));color:var(--dark);font-size:calc(20*var(--u));font-weight:700}
 .r-name{font-size:max(15px,calc(17*var(--u)));font-weight:600;line-height:1.2}
-.r-tag{margin-left:6px;padding:1px 6px;border:1px solid #5eead499;border-radius:5px;color:var(--quiet);font:500 max(12px,calc(13*var(--u)))/1.3 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.06em}
+.r-tag{margin-left:6px;padding:1px 6px;border:1px solid #5eead499;border-radius:5px;color:var(--quiet);font:500 15px/1.2 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.06em}
 .r-sub{color:var(--quiet);font-size:max(15px,calc(15*var(--u)));line-height:1.25;letter-spacing:-.02em;white-space:nowrap}
 .r-title{padding-top:calc(16*var(--u));text-align:center;font-size:calc(25*var(--u));font-weight:650;line-height:1.28;letter-spacing:-.035em}
-.r-open{padding:0;border:0;background:none;letter-spacing:inherit;font-weight:inherit;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:6px;text-decoration-color:#5eead499}
+.r-open{min-height:44px;margin:-9px 0;padding:0 6px;border:0;background:none;letter-spacing:inherit;font-weight:inherit;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:6px;text-decoration-color:#5eead499}
 .r-card{display:flex;flex-direction:column;height:calc(226*var(--u));margin:calc(12*var(--u)) calc(24*var(--u)) 0;padding:calc(18*var(--u)) calc(20*var(--u)) calc(6*var(--u));border-radius:calc(26*var(--u));background:#0d4245;box-shadow:inset 0 0 0 1px #5eead440,0 24px 50px #0006}
 .r-kind{color:var(--pale);font-size:max(15px,calc(15*var(--u)));font-weight:600;line-height:1.2;letter-spacing:-.01em}
 .r-what{margin-top:calc(5*var(--u));font-size:calc(27*var(--u));font-weight:650;line-height:1.08;letter-spacing:-.035em}
 .r-det{margin-top:calc(5*var(--u));color:#cfeee9;font-size:max(15px,calc(15.5*var(--u)));line-height:1.25}
 .r-main,.r-second{flex:none;border:0;font-size:max(15px,calc(16.5*var(--u)))}
-.r-main{height:calc(54*var(--u));margin-top:auto;border-radius:calc(18*var(--u));background:var(--accent,var(--mint));color:var(--dark);font-weight:700}
-.r-second{height:calc(44*var(--u));background:none;color:var(--pale);font-weight:600}
+.r-main{height:max(44px,calc(54*var(--u)));margin-top:auto;border-radius:calc(18*var(--u));background:var(--accent,var(--mint));color:var(--dark);font-weight:700}
+.r-second{height:max(44px,calc(44*var(--u)));background:none;color:var(--pale);font-weight:600}
 .r-panel{margin:calc(12*var(--u)) calc(24*var(--u)) 0;padding:calc(5*var(--u)) calc(20*var(--u));border-radius:calc(22*var(--u))}
-.r-row{grid-template-columns:calc(108*var(--u)) minmax(0,1fr) calc(84*var(--u));column-gap:calc(12*var(--u));font-size:max(15px,calc(17*var(--u)))}
-#r-name{height:calc(44*var(--u));padding:0 calc(14*var(--u))}
+.r-row{grid-template-columns:calc(100*var(--u)) minmax(0,1fr) max(92px,calc(92*var(--u)));column-gap:calc(12*var(--u));font-size:max(15px,calc(17*var(--u)))}
+#r-name{height:max(44px,calc(44*var(--u)));padding:0 calc(14*var(--u))}
 #r-price{font-size:calc(20*var(--u))}
-.r-step button,#r-hue{height:calc(44*var(--u))}
-#r-night{width:max(76px,calc(84*var(--u)));height:calc(44*var(--u));padding:0 calc(11*var(--u))}
-#r-night::after{top:calc(4*var(--u));left:calc(4*var(--u));width:calc(36*var(--u));height:calc(36*var(--u))}
-#r-night[aria-checked=true]::after{left:auto;right:calc(4*var(--u));transform:none}
+.r-step button,#r-hue{height:max(44px,calc(44*var(--u)))}
+#r-night{width:max(84px,calc(84*var(--u)));height:max(44px,calc(44*var(--u)));padding:0 calc(11*var(--u))}
+#r-night::after{top:4px;left:4px;width:calc(100% - 48px);max-width:36px;height:36px}
+#r-night[aria-checked=true]::after{left:auto;right:4px;transform:none}
 .r-tabs{height:calc(72*var(--u));margin:auto 0 0;border-radius:0}
 .r-tabs button{gap:calc(4*var(--u));height:100%;padding-bottom:calc(6*var(--u));font-size:max(15px,calc(14*var(--u)));line-height:1.1;letter-spacing:-.02em}
 .r-tabs .icon{width:calc(25*var(--u));height:calc(25*var(--u))}

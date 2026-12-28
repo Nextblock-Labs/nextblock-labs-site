@@ -39,10 +39,10 @@ const markRead = on => {
 read.addEventListener('click', () => markRead(read.getAttribute('aria-pressed') !== 'true'));
 $('.r-main').addEventListener('click', () => markRead(true));
 
-/* ---------- the three remotes: one control on each changes the website for real ---------- */
+/* ---------- the three remotes: one control on each works. Two change the website's picture; Carol's changes the sample price on the remote ---------- */
 const img = f => `/assets/img/${f}.webp`;
 const WORK = {
-  carol: { title: 'Carol Sapiano', url: 'https://carolsapiano.com', control: 'Change', said: ['Her website now shows £50.', 'Her website now shows £60.'] },
+  carol: { title: 'Carol Sapiano', url: 'https://carolsapiano.com', control: 'Change', said: ['The sample price is back to £50.', 'The sample price is now £60.'] },
   tnb: { title: 'Traders Newsbox', url: 'https://tradersnewsbox.com', control: 'Christmas look', said: ['The website is back in its everyday look.', 'The website is wearing its Christmas look.'] },
   whyora: { title: 'Whyora', url: '', control: 'Taking sign-ups', said: ['Sign-ups are closed on the website.', 'Sign-ups are open: the website now says Start free.'] },
 };
@@ -72,9 +72,6 @@ for (const [key, work] of Object.entries(WORK)) {
     clearTimeout(work.glow); work.glow = setTimeout(() => section.classList.remove('changed'), 1600);
     if (key === 'carol') {
       $$('[data-price]', kit).forEach(p => { p.textContent = on ? '£60' : '£50'; });
-      const card = $('.now img', section);
-      card.src = img(on ? 'price-60' : 'price-50');
-      card.alt = `A card on Carol’s website: a poem for a new baby, ${on ? '£60' : '£50'}`;
     } else {
       plain(shot);
       main.setAttribute('aria-checked', on);
@@ -82,7 +79,7 @@ for (const [key, work] of Object.entries(WORK)) {
       picture.src = img(`${key}-d-${Number(on)}`);
     }
     if (opened === key) fill(key);
-    say(work.said[Number(on)], main, key === 'carol' ? img(on ? 'price-60' : 'price-50') : img(`${key}-m-${Number(on)}`));
+    say(work.said[Number(on)], main, key === 'carol' ? '' : img(`${key}-m-${Number(on)}`));
   };
 
   kit.addEventListener('click', e => {
@@ -102,8 +99,10 @@ for (const [key, work] of Object.entries(WORK)) {
 const soon = new IntersectionObserver(seen => seen.forEach(s => {
   if (!s.isIntersecting) return;
   soon.unobserve(s.target);
-  const key = s.target.id, phone = matchMedia('(max-width: 899px)').matches;
-  new Image().src = img(key === 'carol' ? 'price-60' : `${key}-${phone ? 'm' : 'd'}-1`);
+  const key = s.target.id;
+  if (key === 'carol') return;                       // her sample price changes on the remote only: her real site shows £50
+  const phone = matchMedia('(max-width: 899px)').matches;
+  new Image().src = img(`${key}-${phone ? 'm' : 'd'}-1`);
 }), { rootMargin: '400px' });
 Object.keys(WORK).forEach(k => soon.observe($('#' + k)));
 
