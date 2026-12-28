@@ -6,3 +6,5 @@ CLAUDE.md
 design-reference/
 LATEST REPORT*.md
 *.tgz
+.trash/
+.DS_Store

@@ -1,1 +1,20 @@
-{"name": "Nextblock Labs", "short_name": "Nextblock", "start_url": "/", "display": "browser", "background_color": "#0d2526", "theme_color": "#0d2526", "icons": [{"src": "/icon-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "/icon-512.png", "sizes": "512x512", "type": "image/png"}]}
+{
+  "name": "Nextblock Labs",
+  "short_name": "Nextblock",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#03181a",
+  "theme_color": "#04211f",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

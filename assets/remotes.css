@@ -1,0 +1,77 @@
+/* The remotes beside the websites: one kit (approved 27-12-2026), three sets of colours. Drawn at 390 wide; on a computer the
+   whole phone is shown smaller, on a phone it is full width at its real size. */
+@font-face{font-family:"DM Sans";src:url(fonts/dm-sans-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"DM Sans";src:url(fonts/dm-sans-600.woff2) format("woff2");font-weight:600 700;font-display:swap}
+@font-face{font-family:Spectral;src:url(fonts/spectral-500.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:Inter;src:url(fonts/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Montserrat;src:url(fonts/montserrat-800.woff2) format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:Jakarta;src:url(fonts/jakarta-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Jakarta;src:url(fonts/jakarta-600.woff2) format("woff2");font-weight:600 700;font-display:swap}
+@font-face{font-family:Jakarta;src:url(fonts/jakarta-800.woff2) format("woff2");font-weight:800;font-display:swap}
+.kit-carol{--ui:"DM Sans",sans-serif;--bg:linear-gradient(170deg,#4a0f22,#2a0913 42%,#16060b);--k-ink:#fdeef1;--muted:#e8c4cd;--dim:#dbb0bb;--line:#ffd6e03d;--line2:#ffd6e0c7;--av:#f7c4d0;--av-ink:#3a0a16;--av-r:50%;--av-f:italic 500 23px/1 Spectral,serif;--title:500 27px/32px Spectral,serif;--title-ls:-.005em;--num:500 24px/44px Spectral,serif;--card:#fff7f1;--card-ink:#2a0a12;--card-k:#a3113a;--card-d:#5b4046;--card-h:500 29px/1.08 Spectral,serif;--card-ls:-.01em;--card-sh:0 24px 50px #00000073;--act:#be123c;--act-ink:#fff;--badge:#ffc53d;--badge-ink:#3a0a16;--r:27px;--mark:#f7c4d0;--on:#be123c;--off:#ffffff24;--dock:#16060bb8;--panel:#ffffff0f;--panel-line:#ffd6e029}
+.kit-tnb{--ui:Inter,sans-serif;--bg:#0d0d0d;--k-ink:#f2f2f2;--muted:#b3b3b3;--dim:#a6a6a6;--line:#2a2a2a;--line2:#8c8c8c;--av:#d71920;--av-ink:#fff;--av-r:9px;--av-f:800 22px/1 Montserrat,sans-serif;--title:800 24px/32px Montserrat,sans-serif;--title-ls:-.03em;--num:800 23px/44px Montserrat,sans-serif;--card:#1a1a1a;--card-ink:#f2f2f2;--card-k:#c9c9c9;--card-d:#c4c4c4;--card-h:800 25px/1.08 Montserrat,sans-serif;--card-ls:-.03em;--card-sh:inset 0 0 0 1px #333;--act:#d71920;--act-ink:#fff;--badge:#ffc53d;--badge-ink:#1a1200;--r:12px;--mark:#d71920;--on:#d71920;--off:#2e2e2e;--dock:#0d0d0d;--panel:#1a1a1a;--panel-line:#333}
+.kit-whyora{--ui:Jakarta,sans-serif;--bg:#fbf7f0;--k-ink:#1e2b32;--muted:#56646a;--dim:#56646a;--line:#e0d6c2;--line2:#8f8468;--av:#1e2b32;--av-ink:#fbf7f0;--av-r:50%;--av-f:800 20px/1 Jakarta,sans-serif;--title:800 25px/32px Jakarta,sans-serif;--title-ls:-.025em;--num:800 20px/44px Jakarta,sans-serif;--card:#fff;--card-ink:#1e2b32;--card-k:#1b6e68;--card-d:#56646a;--card-h:800 26px/1.08 Jakarta,sans-serif;--card-ls:-.025em;--card-sh:0 0 0 1px #e0d6c2,0 20px 40px #3c2d0a1a;--act:#e8a33d;--act-ink:#1e2b32;--badge:#d92d20;--badge-ink:#fff;--r:27px;--mark:#e8a33d;--on:#1f8377;--off:#e6dece;--dock:#fbf7f0;--panel:#fff;--panel-line:#e0d6c2}
+.phone-case{overflow:hidden;border:4px solid #050f10;border-radius:30px;background:#050f10;box-shadow:0 0 0 1px #4a8a84,0 24px 50px #000b}
+.kit{--tiny:15px;--try:15px;position:relative;display:flex;flex-direction:column;padding:20px 0 0;background:var(--bg);color:var(--k-ink);font-family:var(--ui);line-height:1.3;-webkit-font-smoothing:antialiased}
+.kit button{font-family:inherit}
+.k-head{display:flex;align-items:center;gap:12px;padding:0 20px}
+.k-av{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:var(--av-r);background:var(--av);color:var(--av-ink);font:var(--av-f)}
+.k-name{font-size:17px;font-weight:600;line-height:20px}
+.k-tag{display:inline-block;margin-left:6px;padding:1px 6px;border:1px solid var(--line2);border-radius:5px;color:var(--muted);font:500 var(--tiny)/1.2 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.06em}
+.k-sub{margin-top:2px;color:var(--muted);font-size:15px;line-height:18px}
+.k-title{padding:22px 20px 0;text-align:center;font:var(--title);letter-spacing:var(--title-ls)}
+.k-open{padding:6px 0;margin:-6px 0;border:0;background:none;color:inherit;font:inherit!important;letter-spacing:inherit;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:6px;text-decoration-color:var(--line2)}
+.k-card{display:flex;flex-direction:column;min-height:254px;margin:14px 14px 0;padding:20px 18px 8px;border-radius:26px;background:var(--card);color:var(--card-ink);box-shadow:var(--card-sh)}
+.k-kind{color:var(--card-k);font-size:15px;font-weight:600;line-height:18px;letter-spacing:-.02em}
+.k-what{margin-top:5px;font:var(--card-h);letter-spacing:var(--card-ls)}
+.k-det{margin:6px 0 12px;color:var(--card-d);font-size:15.5px;line-height:1.35;text-wrap:balance}
+.k-main{flex:none;min-height:54px;margin-top:auto;border:0;border-radius:var(--r);background:var(--act);color:var(--act-ink);font-size:16.5px;font-weight:700}
+.k-second{flex:none;min-height:46px;margin-top:2px;border:0;background:none;color:var(--card-k);font-size:15px;font-weight:600}
+.k-panel{margin:12px 14px 0;padding:5px 16px;border-radius:22px;background:var(--panel);box-shadow:inset 0 0 0 1px var(--panel-line)}
+.k-row{display:flex;align-items:center;gap:12px;height:60px;font-size:17px;font-weight:600;line-height:22px}
+.k-row+.k-row{border-top:1px solid var(--line)}
+.k-row p{flex:1}
+.k-row b{flex:none;width:48px;font:var(--num);letter-spacing:-.02em;white-space:nowrap}
+.k-btn,.k-sw{position:relative;flex:none;width:84px;height:44px;padding:0;border-radius:22px;font-size:15px}
+.k-btn{border:1.5px solid var(--line2);background:none;color:var(--k-ink);font-weight:600}
+.k-count{position:absolute;top:-8px;right:-6px;min-width:23px;height:23px;padding:0 6px;border-radius:12px;background:var(--badge);color:var(--badge-ink);font-size:var(--tiny);font-weight:700;line-height:23px;text-align:center}
+.k-sw{padding:0 14px;border:0;background:var(--off);color:var(--muted);font-weight:700;text-align:right}
+.kit-tnb .k-sw{color:#c9c9c9}
+.k-sw::before{content:"Off"}
+.k-sw::after{content:"";position:absolute;top:4px;left:4px;width:36px;height:36px;border-radius:50%;background:#fff;box-shadow:0 2px 6px #0000004d;transition:transform .15s}
+.k-sw[aria-checked=true]{background:var(--on);color:#fff;text-align:left}
+.k-sw[aria-checked=true]::before{content:"On"}
+.k-sw[aria-checked=true]::after{transform:translateX(40px)}
+.k-dock{display:flex;align-items:flex-end;margin-top:20px;padding:10px 2px 12px;border-top:1px solid var(--line);background:var(--dock)}
+.k-dock button{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0;min-height:46px;padding:0;border:0;background:none;color:var(--dim);font-size:15px;font-weight:600;line-height:18px;letter-spacing:-.045em;white-space:nowrap}
+.k-dock .icon{width:25px;height:25px}
+.k-dock .on{color:var(--k-ink);font-weight:700}
+.k-dock .on::before{content:"";position:absolute;top:-11px;width:32px;height:3px;border-radius:0 0 3px 3px;background:var(--mark)}
+.k-dock .k-count{top:-8px;right:auto;left:calc(50% + 6px);padding:0 5px;min-width:21px;height:21px;line-height:21px}
+/* the one control that changes the website is marked until it has been used */
+[data-main]{box-shadow:0 0 0 3px var(--ground),0 0 0 6px #5eead4}
+.k-row:has([data-main]){position:relative}
+.k-row:has([data-main])::after{content:"Try it";position:absolute;z-index:2;right:58px;top:calc(-.62*var(--try));padding:.1em .5em;border-radius:99px;background:#5eead4;color:#04211f;font:700 var(--try)/1.3 Geist,system-ui,sans-serif;pointer-events:none}
+.used [data-main]{box-shadow:none}
+.used .k-row:has([data-main])::after{display:none}
+.kit :focus-visible{outline:3px solid #5eead4;outline-offset:2px}
+.kit-whyora :focus-visible{outline-color:#1b6e68}
+@media(prefers-reduced-motion:no-preference){[data-main]{animation:here 1.8s ease-in-out infinite}.used [data-main]{animation:none}@keyframes here{50%{box-shadow:0 0 0 3px var(--ground),0 0 0 11px #5eead466}}}
+/* on a phone the switch sits near the picture it changes */
+@media(max-width:899px){.phone .kit-tnb .k-wait,.phone .kit-whyora .k-wait{order:1}.phone .kit-tnb .k-dock,.phone .kit-whyora .k-dock{order:2}}
+@media(max-width:359px){.k-dock button{font-size:15px;letter-spacing:-.07em}.k-row{gap:8px}.k-row b{width:42px}.k-panel{padding:5px 12px}.k-card{padding-inline:14px}}
+@media(min-width:900px){
+.phone-case{width:256px;height:540px;border-width:6px;border-radius:31px;box-shadow:0 0 0 1px #4a8a84,0 40px 60px #000b}
+.phone-in{width:390px;transform:scale(.62564);transform-origin:0 0}
+.phone-in .kit{--tiny:12.5px;--try:24px;height:844px;padding:0}
+.phone-in .k-head{height:86px;padding:42px 24px 0}
+.phone-in .k-sub{font-size:14px}
+.phone-in .k-title{padding:24px 24px 0}
+.phone-in .k-card{height:254px;margin:14px 24px 0;padding:20px 20px 8px}
+.phone-in .k-kind{font-size:14px;letter-spacing:0}
+.phone-in .k-det{margin-bottom:0}
+.phone-in .k-panel{margin:12px 24px 0;padding:5px 20px}
+.phone-in .k-dock{height:84px;margin-top:auto;padding:0 8px 24px}
+.phone-in .k-dock button{gap:5px;font-size:13px;line-height:16px;letter-spacing:0}
+.phone-in .k-dock .on::before{top:-14px}
+}
