@@ -45,8 +45,8 @@ a:hover{color:#fff}
 .menu .lang{margin-left:-6px;font-size:17px}
 
 /* the top */
-.hero{--row:46px;position:relative;display:grid;grid-template:auto minmax(110px,1fr) auto auto/minmax(0,1fr);gap:12px;min-height:max(600px,calc(100svh - var(--strip)));padding:88px 24px 26px;background:linear-gradient(#04211f99,#04211f99 38%,#04211f80 52%,#03181a99) ,var(--dark) url(img/lake-m.webp) center/cover}
-.hero .cube{height:calc(100% + 8px);margin:-8px 0 0}
+.hero{--row:46px;position:relative;display:grid;grid-template:auto minmax(110px,1fr) auto auto/minmax(0,1fr);gap:12px;min-height:max(600px,calc(100svh - var(--strip)));padding:84px 24px 22px;background:linear-gradient(#04211f99,#04211f99 38%,#04211f80 52%,#03181a99) ,var(--dark) url(img/lake-m.webp) center/cover}
+.hero .cube{height:calc(100% + 24px);margin:-14px 0 -10px}
 .hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:130px;background:linear-gradient(#03181a00,var(--ground) 92%)}
 .words,.cube,.remote,.hero .book{position:relative;z-index:2}
 h1{font-size:clamp(32px,min(11.2vw,5.2svh),64px);line-height:1.02;letter-spacing:-.035em}
@@ -148,6 +148,8 @@ figcaption{margin-top:8px;font-size:15px;color:var(--quiet)}
 .phone{position:relative;margin-top:18px}
 .answer{position:absolute;z-index:3;left:10px;right:10px;top:var(--answer-y,40%);padding:12px 14px;border-radius:14px;background:var(--ink);color:var(--dark);font-size:16px;font-weight:550;line-height:1.35;box-shadow:0 14px 40px #000c;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .15s,visibility .15s}
 .answer.on{opacity:1;visibility:visible}
+.answer img{width:100%;aspect-ratio:683/351;margin-bottom:10px;border-radius:8px;object-fit:cover}
+#tnb .answer img{aspect-ratio:16/9;object-position:0 0}#whyora .answer img{aspect-ratio:16/9;object-position:0 100%}
 .now{margin-top:22px}
 .now p{margin-bottom:8px;color:var(--pale);font-weight:650}
 .now img{width:100%;border-radius:14px;box-shadow:0 20px 40px #0009;transition:box-shadow .4s}
@@ -163,11 +165,11 @@ figcaption{margin-top:8px;font-size:15px;color:var(--quiet)}
 .quote blockquote{margin-top:8px;color:#fff;font:500 23px/1.2 var(--serif)}
 #tnb .quote blockquote{font-size:22px;font-style:italic}
 .quote figcaption{color:var(--pale);font-weight:650}
-.visit{order:1;margin-top:22px}
+.visit{order:3;margin-top:22px}
 .visit .btn{width:100%}
 .soon{display:flex;align-items:center;gap:10px;min-height:56px;color:var(--gold);font-size:18px;font-weight:650}
 .soon::before{content:"";width:10px;height:10px;border-radius:50%;background:currentColor}
-.full,.note{order:0}.quote{order:1}
+.quote{order:1}.now{order:2}
 
 /* software */
 .soft{padding:70px 0 20px}
@@ -176,6 +178,7 @@ figcaption{margin-top:8px;font-size:15px;color:var(--quiet)}
 .jobs button:hover{color:#fff}
 .jobs button[aria-pressed=true]{border-left-color:var(--mint);color:#fff}
 .samples{margin-top:14px}
+@media(max-width:899px){.soft .wrap{display:flex;flex-direction:column}.soft .wrap>div:first-child{display:contents}.samples{order:1}}
 .job{margin-top:26px;padding:22px 16px 20px;border:6px solid #050f10;border-radius:28px;background:linear-gradient(#073235,#052022);box-shadow:0 0 0 1px #4a8a84,0 30px 60px #000b}
 .cap{margin:16px 0 6px;color:var(--pale);font-size:15px;font-weight:650}
 .cap:first-child{margin-top:0}
@@ -221,8 +224,7 @@ figcaption{margin-top:8px;font-size:15px;color:var(--quiet)}
 .person{margin-top:18px;font-size:18px}
 .person+.person{margin-top:4px}
 .person a,.else a,.or a{display:inline-flex;align-items:center;min-height:44px;font-weight:650}
-.person a{margin-left:8px}
-.or a{display:inline;padding:12px 0}
+.or a,.person a{display:inline;padding:12px 0}
 
 /* questions */
 .questions{padding-top:70px}
@@ -329,7 +331,7 @@ h2{font-size:clamp(56px,6.4vw,92px);line-height:.94;letter-spacing:-.05em}
 .shot figcaption,.phone figcaption{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .phone{grid-column:4;width:256px;margin:28px auto 0}
 .answer{left:-10px;right:-10px}
-.quote,.full,.note,.visit{order:0}
+.quote,.now,.visit{order:0}
 .quote{grid-column:1/4;grid-row:4;margin-top:40px;max-width:900px}
 .stars{width:122px}
 .quote blockquote{margin-top:14px;font-size:clamp(28px,2.5vw,36px);line-height:1.18;letter-spacing:-.01em}
@@ -395,6 +397,7 @@ h2{font-size:clamp(56px,6.4vw,92px);line-height:.94;letter-spacing:-.05em}
 .about h2{margin:0;font-size:clamp(44px,5vw,72px);line-height:.97;letter-spacing:-.045em}
 .about .big{margin-top:30px}
 .person{margin-top:30px;font-size:22px}
+.person a{margin-left:8px}
 .person+.person{margin-top:6px}
 
 .questions{padding:80px 0}
@@ -440,7 +443,7 @@ h2{font-size:clamp(56px,6.4vw,92px);line-height:.94;letter-spacing:-.05em}
 @media(min-width:1200px) and (min-height:760px){
 .hero{--u:clamp(.74px,calc((100svh - 160px - var(--strip))/843),1.1px);--row:calc(54*var(--u));grid-template:"words remote cube" minmax(0,1fr) "book remote cube" minmax(0,.323fr)/auto auto minmax(0,1fr);gap:30px 28px;padding-top:80px;padding-bottom:74px}
 .words{padding-right:2px}
-.hero .cube{width:100%;height:auto;max-width:560px;max-height:none;margin:0}
+.hero .cube{width:88%;height:auto;max-width:520px;max-height:none;margin:0 auto}
 .remote{align-self:center;display:flex;flex-direction:column;width:calc(410*var(--u));height:calc(740*var(--u));padding:0;border:calc(10*var(--u)) solid #050f10;border-radius:calc(54*var(--u));box-shadow:0 0 0 1.5px #4a8a84,0 40px 80px #000b;overflow:hidden}
 .r-try{display:none}
 .r-full{display:block}

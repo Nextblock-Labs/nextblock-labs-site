@@ -55,11 +55,12 @@ for (const [key, work] of Object.entries(WORK)) {
   let on = false, hide = 0;
   work.kit = kit; work.on = () => on; work.section = section;
 
-  const say = (words, button) => {
+  const say = (words, button, proof) => {
     const phone = $('.phone', section).getBoundingClientRect(), b = button.getBoundingClientRect(), inFull = opened === key;
     const box = inFull ? kit.getBoundingClientRect() : phone;
     (inFull ? $('#full-remote') : $('.phone', section)).append(answer);
     answer.textContent = words;
+    if (proof && !inFull && matchMedia('(max-width: 899px)').matches) answer.prepend(Object.assign(new Image(), { src: proof, alt: '' }));
     const below = b.bottom - box.top + 10, above = b.top - box.top - answer.offsetHeight - 10;
     answer.style.setProperty('--answer-y', (below + answer.offsetHeight > box.height ? above : below) + 'px');
     answer.classList.add('on');
@@ -81,7 +82,7 @@ for (const [key, work] of Object.entries(WORK)) {
       picture.src = img(`${key}-d-${Number(on)}`);
     }
     if (opened === key) fill(key);
-    say(work.said[Number(on)], main);
+    say(work.said[Number(on)], main, key === 'carol' ? img(on ? 'price-60' : 'price-50') : img(`${key}-m-${Number(on)}`));
   };
 
   kit.addEventListener('click', e => {

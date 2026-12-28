@@ -12,7 +12,7 @@ const canvas = document.getElementById('stage');
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 const TAU = Math.PI * 2;
 const EDGE = 130;          // extra canvas above and below the window, so a fast scroll never shows its edge
-const TRAVEL = 0.9;        // share of the scene each piece spends travelling; the rest is the stagger between pieces
+const TRAVEL = 0.93;       // share of the scene each piece spends travelling; the rest is the stagger between pieces
 const FACE = 1024;
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 
@@ -76,7 +76,7 @@ uniform vec2 uGrid, uEye;
 uniform float uProgress, uBurst, uFocal;
 out vec3 vNormal, vLocal, vHome, vSelf, vTo;
 out vec2 vPicture, vEdge;
-out float vTravel, vAbove;
+out float vTravel, vAbove, vLoose;
 flat out float vSeed;
 mat3 spin(vec3 a, float t) {
   float c = cos(t), s = sin(t), k = 1. - c;
@@ -116,7 +116,9 @@ void main() {
     p += mid * uCube.z * vec3(stray.x, -stray.y, stray.z * .8);
   }
 
-  float r = min(h.x, h.y) * mix(.012, .17, mid) * (1. - smoothstep(.8, 1., e));
+  // at rest the pieces close up into one smooth cube; their soft edges appear as they come apart
+  vLoose = uBurst > .5 ? 1. : clamp(mid * 4. + push * 6., 0., 1.);
+  float r = min(h.x, h.y) * mix(.05, .17, mid) * vLoose * (1. - smoothstep(.8, 1., e));
   vec3 self = corner * (h - r) + bulge * r;
   vec3 axis = normalize(seed.xyz - .5);
   float whole = seed.y > .5 ? 6.28319 : -6.28319;
@@ -146,7 +148,7 @@ precision highp float;
 precision highp sampler2DArray;
 in vec3 vNormal, vLocal, vHome, vSelf, vTo;
 in vec2 vPicture, vEdge;
-in float vTravel, vAbove;
+in float vTravel, vAbove, vLoose;
 flat in float vSeed;
 uniform sampler2DArray uFaces;
 uniform sampler2D uShot, uRock;
@@ -180,7 +182,7 @@ void main() {
     else { f = vHome.y > 0. ? 4 : 5; t = vec2(vLocal.x, vHome.y > 0. ? -vLocal.z : vLocal.z); }
     t = vec2(t.x, -t.y) * .5 + .5;
     vec3 page = dress(texture(uFaces, vec3(clamp(t, .002, .998), float(f)), -.6).rgb, float(f));
-    float seam = 1. - .02 * smoothstep(.97, 1., max(vEdge.x, vEdge.y));
+    float seam = 1. - .06 * vLoose * smoothstep(.94, 1., max(vEdge.x, vEdge.y));
     float rimOfCube = smoothstep(.945, 1., max(abs(t.x - .5), abs(t.y - .5)) * 2.);
     page *= (.80 + .22 * max(dot(n, normalize(vec3(-.25, .35, .9))), 0.)) * seam * (1. - .30 * rimOfCube);
     page += shine * .10;

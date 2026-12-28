@@ -57,8 +57,6 @@
 .kit :focus-visible{outline:3px solid #5eead4;outline-offset:2px}
 .kit-whyora :focus-visible{outline-color:#1b6e68}
 @media(prefers-reduced-motion:no-preference){[data-main]{animation:here 1.8s ease-in-out infinite}.used [data-main]{animation:none}@keyframes here{50%{box-shadow:0 0 0 3px var(--ground),0 0 0 11px #5eead466}}}
-/* on a phone the switch sits near the picture it changes */
-@media(max-width:899px){.phone .kit-tnb .k-wait,.phone .kit-whyora .k-wait{order:1}.phone .kit-tnb .k-dock,.phone .kit-whyora .k-dock{order:2}}
 @media(max-width:359px){.k-dock button{font-size:15px;letter-spacing:-.07em}.k-row{gap:8px}.k-row b{width:42px}.k-panel{padding:5px 12px}.k-card{padding-inline:14px}}
 @media(min-width:900px){
 .phone-case{width:256px;height:540px;border-width:6px;border-radius:31px;box-shadow:0 0 0 1px #4a8a84,0 40px 60px #000b}
