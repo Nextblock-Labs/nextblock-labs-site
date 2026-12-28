@@ -31,12 +31,13 @@ night.addEventListener('click', () => {
   night.setAttribute('aria-checked', on);
   used(); cube.set({ night: on });
 });
-read.addEventListener('click', () => {
-  const on = read.getAttribute('aria-pressed') !== 'true';
+const markRead = on => {
   read.setAttribute('aria-pressed', on);
   read.textContent = on ? 'Mark as unread' : 'Mark as read';
   $('#r-kind').textContent = on ? 'Message · from Jo · read' : 'Message · from Jo · 1 hour ago';
-});
+};
+read.addEventListener('click', () => markRead(read.getAttribute('aria-pressed') !== 'true'));
+$('.r-main').addEventListener('click', () => markRead(true));
 
 /* ---------- the three remotes: one control on each changes the website for real ---------- */
 const img = f => `/assets/img/${f}.webp`;
@@ -62,7 +63,7 @@ for (const [key, work] of Object.entries(WORK)) {
     const below = b.bottom - box.top + 10, above = b.top - box.top - answer.offsetHeight - 10;
     answer.style.setProperty('--answer-y', (below + answer.offsetHeight > box.height ? above : below) + 'px');
     answer.classList.add('on');
-    clearTimeout(hide); hide = setTimeout(() => answer.classList.remove('on'), 5000);
+    clearTimeout(hide); hide = setTimeout(() => answer.classList.remove('on'), 4000);
   };
   const flip = () => {
     on = !on;

@@ -76,7 +76,7 @@ uniform vec2 uGrid, uEye;
 uniform float uProgress, uBurst, uFocal;
 out vec3 vNormal, vLocal, vHome, vSelf, vTo;
 out vec2 vPicture, vEdge;
-out float vTravel;
+out float vTravel, vAbove;
 flat out float vSeed;
 mat3 spin(vec3 a, float t) {
   float c = cos(t), s = sin(t), k = 1. - c;
@@ -132,6 +132,7 @@ void main() {
   vEdge = abs(self.xy / h.xy);
   vPicture = (cell.xy + .5 + .5 * vec2(self.x, -self.y) / h.xy) / uGrid;
   vTravel = e;
+  vAbove = uBurst > .5 ? 0. : clamp((uPicture.y + 6. - p.y + h.y) / 40., 0., 1.);
   vSeed = seed.x;
   vTo = vec3(uEye.x - p.x, p.y - uEye.y, uFocal - p.z);
 
@@ -145,7 +146,7 @@ precision highp float;
 precision highp sampler2DArray;
 in vec3 vNormal, vLocal, vHome, vSelf, vTo;
 in vec2 vPicture, vEdge;
-in float vTravel;
+in float vTravel, vAbove;
 flat in float vSeed;
 uniform sampler2DArray uFaces;
 uniform sampler2D uShot, uRock;
@@ -190,7 +191,8 @@ void main() {
   float front = smoothstep(.55, .9, vSelf.z) * smoothstep(uBurst > .5 ? .15 : .42, uBurst > .5 ? .5 : .78, vTravel);
   vec3 shot = texture(uShot, clamp(vPicture, .0005, .9995)).rgb;
   float settle = smoothstep(.8, 1., vTravel);
-  vec3 c = mix(stone, shot * mix(.55 + .5 * lit, 1., settle), front);
+  // above the picture it passes behind the heading, so it stays dark there and the words stay readable
+  vec3 c = mix(stone, shot * mix(.55 + .5 * lit, 1., settle) * mix(1., .26, vAbove), front);
 
   float alpha = 1.;
   if (vTravel > .97) {                     // the picture has rounded corners
@@ -434,8 +436,9 @@ function measure() {
     }
   }
   const h = innerHeight;
-  // the scene ends with the picture comfortably in view: between one screen and one and a half
-  scene.end = clamp(carol.box.y + carol.box.h / 2 - h * .4, h, h * 1.48);
+  // the scene is over just before the place where the menu's "Our work" link stops: between one screen and one and a half
+  const section = carol.el.closest('section'), gap = parseFloat(getComputedStyle(section).scrollMarginTop) || 0;
+  scene.end = clamp(section.getBoundingClientRect().top + scrollY - pageTop - gap - 4, h, h * 1.48);
   if (!gl) return;
   const w = root.clientWidth, tall = innerWidth === viewW ? Math.max(viewH, h) : h;    // a phone's address bar must not resize it
   if (w === size.w && tall === viewH) return;

@@ -45,7 +45,7 @@ a:hover{color:#fff}
 .menu .lang{margin-left:-6px;font-size:17px}
 
 /* the top */
-.hero{--row:46px;position:relative;display:grid;grid-template:auto minmax(110px,1fr) auto auto/minmax(0,1fr);gap:12px;min-height:max(600px,calc(100svh - var(--strip)));padding:88px 24px 26px;background:linear-gradient(#04211f99,#04211f8c 38%,#04211f4d 52%,#03181a99) ,var(--dark) url(img/lake-m.webp) center/cover}
+.hero{--row:46px;position:relative;display:grid;grid-template:auto minmax(110px,1fr) auto auto/minmax(0,1fr);gap:12px;min-height:max(600px,calc(100svh - var(--strip)));padding:88px 24px 26px;background:linear-gradient(#04211f99,#04211f99 38%,#04211f80 52%,#03181a99) ,var(--dark) url(img/lake-m.webp) center/cover}
 .hero .cube{height:calc(100% + 8px);margin:-8px 0 0}
 .hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:130px;background:linear-gradient(#03181a00,var(--ground) 92%)}
 .words,.cube,.remote,.hero .book{position:relative;z-index:2}
@@ -131,7 +131,8 @@ h2{font-size:40px;line-height:.98;letter-spacing:-.045em}
 .intro h2,.intro p,.site h3,.site-line{text-shadow:0 0 14px var(--ground),0 0 4px var(--ground)}
 .intro p{margin-top:16px;font-size:18px;line-height:1.45}
 
-/* our work */
+/* our work. The menu's first link lands where Carol's website has just been built */
+#carol{scroll-margin-top:-33px}
 .site{position:relative;padding-top:50px;background:radial-gradient(ellipse 90% 300px at 50% 330px,var(--glow),#03181a00 72%)}
 #carol{--glow:#6a1838}#tnb{--glow:#5c151b}#whyora{--glow:#5d4a1c}
 .site .wrap{display:flex;flex-direction:column}
@@ -140,13 +141,12 @@ h2{font-size:40px;line-height:.98;letter-spacing:-.045em}
 .shot{margin-top:20px}
 .shot picture{display:block;border-radius:12px;box-shadow:0 0 0 1px #ffffff29;transition:box-shadow .4s}
 .shot img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:12px;box-shadow:0 24px 50px #000b}
-#tnb .shot img,#whyora .shot img{aspect-ratio:1}
-#tnb .shot img{object-position:0 0}#whyora .shot img{object-position:0 100%}
+#tnb .shot img{aspect-ratio:1;object-position:0 0}
 /* the blocks are building this picture: it takes over the moment they land */
 .shot.building img{opacity:0;box-shadow:none}
 figcaption{margin-top:8px;font-size:15px;color:var(--quiet)}
 .phone{position:relative;margin-top:18px}
-.answer{position:absolute;z-index:3;left:10px;right:10px;top:var(--answer-y,40%);padding:12px 14px;border-radius:14px;background:var(--ink);color:var(--dark);font-size:16px;font-weight:550;line-height:1.35;box-shadow:0 14px 40px #000c;opacity:0;visibility:hidden;transition:opacity .15s,visibility .15s}
+.answer{position:absolute;z-index:3;left:10px;right:10px;top:var(--answer-y,40%);padding:12px 14px;border-radius:14px;background:var(--ink);color:var(--dark);font-size:16px;font-weight:550;line-height:1.35;box-shadow:0 14px 40px #000c;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .15s,visibility .15s}
 .answer.on{opacity:1;visibility:visible}
 .now{margin-top:22px}
 .now p{margin-bottom:8px;color:var(--pale);font-weight:650}
@@ -222,6 +222,7 @@ figcaption{margin-top:8px;font-size:15px;color:var(--quiet)}
 .person+.person{margin-top:4px}
 .person a,.else a,.or a{display:inline-flex;align-items:center;min-height:44px;font-weight:650}
 .person a{margin-left:8px}
+.or a{display:inline;padding:12px 0}
 
 /* questions */
 .questions{padding-top:70px}
@@ -233,7 +234,7 @@ figcaption{margin-top:8px;font-size:15px;color:var(--quiet)}
 
 /* the last call */
 .meet{margin-top:60px;padding:50px 0 80px;text-align:center}
-.meet::before{opacity:.95;background-position:50% 70%;-webkit-mask-image:linear-gradient(#0000,#000 120px,#000 calc(100% - 120px),#0000);mask-image:linear-gradient(#0000,#000 120px,#000 calc(100% - 120px),#0000)}
+.meet::before{opacity:.95;background-image:linear-gradient(#04211f00 24%,#04211fa6 38%,#04211f80),url(img/lake-m.webp);background-position:50% 70%;-webkit-mask-image:linear-gradient(#0000,#000 120px,#000 calc(100% - 120px),#0000);mask-image:linear-gradient(#0000,#000 120px,#000 calc(100% - 120px),#0000)}
 .meet .cube{height:200px;margin:0 auto 14px}
 .meet h2{font-size:46px;line-height:.94;letter-spacing:-.05em;text-shadow:0 2px 34px #03181acc}
 .meet .big{margin-top:20px}
@@ -316,6 +317,7 @@ h2{font-size:clamp(56px,6.4vw,92px);line-height:.94;letter-spacing:-.05em}
 .intro .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,470px);gap:70px;align-items:end}
 .intro p{margin:0 0 8px;font-size:24px}
 
+#carol{scroll-margin-top:-40px}
 .site{padding:70px 0 50px;background:radial-gradient(ellipse 56% 380px at 44% 480px,var(--glow),#03181a00 72%)}
 .site .wrap{display:grid;grid-template-columns:auto auto minmax(0,1fr) 294px;column-gap:14px}
 .site h3,.site-line{grid-column:1/5}
@@ -404,7 +406,7 @@ h2{font-size:clamp(56px,6.4vw,92px);line-height:.94;letter-spacing:-.05em}
 .else{margin-top:30px;font-size:21px}
 
 .meet{margin:0;padding:70px 0 120px}
-.meet::before{-webkit-mask-image:linear-gradient(#0000,#000 200px,#000 calc(100% - 200px),#0000);mask-image:linear-gradient(#0000,#000 200px,#000 calc(100% - 200px),#0000)}
+.meet::before{background-image:linear-gradient(#04211f00 26%,#04211f99 42%,#04211f66),url(img/lake-d.webp);-webkit-mask-image:linear-gradient(#0000,#000 200px,#000 calc(100% - 200px),#0000);mask-image:linear-gradient(#0000,#000 200px,#000 calc(100% - 200px),#0000)}
 .meet .cube{height:360px;max-height:none;margin-bottom:20px}
 .meet h2{max-width:9.2em;margin:0 auto;font-size:clamp(64px,8.33vw,120px);line-height:.9;letter-spacing:-.055em}
 .meet .big{margin-top:40px;font-size:26px}
