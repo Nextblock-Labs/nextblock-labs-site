@@ -320,9 +320,9 @@ class Cube {
       [[0, 0, 1], [1, 0, 0], [0, 0, -1], [-1, 0, 0]].forEach((n, i) => { const z = rotate(this.turn, n)[2]; if (z > best) { best = z; side = i; } });
       this.goTo(side); tell(side);
     }
-    const goal = this.rest(this.face, calm.matches || still ? 0 : .07 * Math.sin(time * .6));
-    this.turn = towards(this.turn, goal, calm.matches ? 1 : 1 - Math.exp(-dt * 5));
-    return true;
+    const plain = calm.matches || still;             // no idle movement: one frame, then rest
+    this.turn = towards(this.turn, this.rest(this.face, plain ? 0 : .07 * Math.sin(time * .6)), plain ? 1 : 1 - Math.exp(-dt * 5));
+    return !plain || moving;
   }
 }
 const cubes = [...document.querySelectorAll('.cube')].map(el => new Cube(el));
@@ -339,6 +339,9 @@ let pageTop = 0, viewW = 0, viewH = 0, ratio = 1, live = false, still = false;
 function start() {
   gl = canvas.getContext('webgl2', { alpha: true, antialias: true, premultipliedAlpha: true, powerPreference: 'high-performance', failIfMajorPerformanceCaveat: true });
   if (!gl) return false;
+  // 3D drawn by the processor instead of a graphics chip is too slow to be worth having
+  const info = gl.getExtension('WEBGL_debug_renderer_info');
+  if (/swiftshader|llvmpipe|softpipe|basic render/i.test(gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER))) { gl = null; return false; }
   prog = gl.createProgram();
   for (const [type, src] of [[gl.VERTEX_SHADER, VERTEX], [gl.FRAGMENT_SHADER, FRAGMENT]]) {
     const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); gl.attachShader(prog, s);
@@ -514,19 +517,18 @@ function frame(now) {
   for (const j of jobs) drawPieces({ ...j, view });
 
   if (shop.mark) repaint();
-  const quiet = calm.matches && !top_.held && !end_.held && !top_.free && !end_.free;
-  if (moving && !quiet) wake(); else last = 0;
+  if (moving) wake(); else last = 0;
 }
 function reveal(s) { s.state = 'done'; s.el.classList.remove('building'); }
 
 /* a device that cannot hold the scene gets the cube as a still and the pictures as they are; asked again at the top of the page */
-let slow = [], bad = 0, wait = 0;
+let spent = 0, frames = 0, bad = 0, wait = 0;
 function pace(ms) {
-  if (ms > 250 || still || calm.matches) return;
-  slow.push(ms);
-  if (slow.length < 40) return;
-  const mid = slow.sort((a, b) => a - b)[20]; slow = [];
-  bad = mid > 34 ? bad + 1 : 0;
+  if (still || calm.matches) return;
+  spent += ms; frames++;
+  if (spent < 900) return;
+  bad = spent / frames > 34 ? bad + 1 : 0;
+  spent = frames = 0;
   if (bad >= 2) { still = true; bad = 0; wait = performance.now() + 20000; shots.slice(1).forEach(reveal); root.classList.add('still'); }
 }
 
@@ -565,6 +567,6 @@ addEventListener('scroll', () => {
 new ResizeObserver(() => { if (live) { measure(); wake(); } }).observe(document.querySelector('main'));
 addEventListener('resize', () => { if (live) { measure(); wake(); } });
 calm.addEventListener('change', () => { shots.slice(1).forEach(reveal); wake(); });
-document.addEventListener('visibilitychange', () => { last = 0; slow = []; wake(); });
+document.addEventListener('visibilitychange', () => { last = 0; spent = frames = 0; wake(); });
 
 if (document.readyState === 'complete') begin(); else addEventListener('load', () => setTimeout(begin, 30), { once: true });
