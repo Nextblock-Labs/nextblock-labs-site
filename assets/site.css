@@ -239,7 +239,7 @@ figcaption{margin-top:8px;font-size:15px;color:var(--quiet)}
 .meet h2{font-size:46px;line-height:.94;letter-spacing:-.05em;text-shadow:0 2px 34px #03181acc}
 .meet .big{margin-top:20px}
 .meet .book{min-height:64px;margin-top:26px;border-radius:18px;font-size:20px;box-shadow:0 0 60px #5eead480}
-.or{margin-top:10px;font-size:16px}
+.or{margin-top:16px;font-size:16px}
 
 /* foot */
 .foot{position:relative;z-index:2;padding:28px 0 34px;border-top:1px solid var(--rule);background:var(--ground)}
