@@ -340,8 +340,9 @@ function start() {
   gl = canvas.getContext('webgl2', { alpha: true, antialias: true, premultipliedAlpha: true, powerPreference: 'high-performance', failIfMajorPerformanceCaveat: true });
   if (!gl) return false;
   // 3D drawn by the processor instead of a graphics chip is too slow to be worth having
-  const info = gl.getExtension('WEBGL_debug_renderer_info');
-  if (/swiftshader|llvmpipe|softpipe|basic render/i.test(gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER))) { gl = null; return false; }
+  let chip = gl.getParameter(gl.RENDERER);
+  if (/^webkit/i.test(chip)) { const info = gl.getExtension('WEBGL_debug_renderer_info'); if (info) chip = gl.getParameter(info.UNMASKED_RENDERER_WEBGL); }
+  if (/swiftshader|llvmpipe|softpipe|basic render/i.test(chip)) { gl = null; return false; }
   prog = gl.createProgram();
   for (const [type, src] of [[gl.VERTEX_SHADER, VERTEX], [gl.FRAGMENT_SHADER, FRAGMENT]]) {
     const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); gl.attachShader(prog, s);
