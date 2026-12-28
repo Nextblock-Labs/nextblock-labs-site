@@ -5,6 +5,8 @@ const testCopy = /\.nextblock-labs-site\.pages\.dev$/.test(location.hostname);
 if (testCopy) {
   const strip = document.createElement('div');
   strip.className = 'test-strip';
+  strip.setAttribute('role', 'region');
+  strip.setAttribute('aria-label', 'Test version');
   strip.textContent = 'TEST VERSION';
   strip.style.cssText = 'position:fixed;z-index:999;top:0;left:0;right:0;height:26px;background:#ffd21f;color:#111;font:700 15px/26px system-ui,sans-serif;letter-spacing:.08em;text-align:center';
   document.body.style.paddingTop = '26px';

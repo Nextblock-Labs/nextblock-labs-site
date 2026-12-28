@@ -46,7 +46,7 @@ a:hover{color:#fff}
 
 /* the top */
 .hero{--row:46px;position:relative;display:grid;grid-template:auto minmax(110px,1fr) auto auto/minmax(0,1fr);gap:12px;min-height:max(600px,calc(100svh - var(--strip)));padding:84px 24px 22px;background:linear-gradient(#04211f99,#04211f99 38%,#04211f80 52%,#03181a99) ,var(--dark) url(img/lake-m.webp) center/cover}
-.hero .cube{height:calc(100% + 24px);margin:-14px 0 -10px}
+.hero .cube{height:calc(100% + 24px);margin:-19px 0 -5px}
 .hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:130px;background:linear-gradient(#03181a00,var(--ground) 92%)}
 .words,.cube,.remote,.hero .book{position:relative;z-index:2}
 h1{font-size:clamp(32px,min(11.2vw,5.2svh),64px);line-height:1.02;letter-spacing:-.035em}
