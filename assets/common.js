@@ -87,11 +87,13 @@ addEventListener('click', e => {
   land(l.hash, matchMedia('(prefers-reduced-motion:reduce)').matches ? 'instant' : 'smooth');
   const s = document.getElementById(l.hash.slice(1)); s.tabIndex = -1; s.focus({ preventScroll: true });
 });
-// Arriving by address: Safari can make its own jump after ours, so land again until the visitor takes over
+// Arriving by address: Safari can make its own jump after ours. Land again only when the page sits exactly where
+// that jump leaves it, so a scroll of the visitor's own is never taken back.
 addEventListener('load', () => {
-  if (!location.hash) return;
-  let ours = true;
-  for (const kind of ['wheel', 'touchstart', 'pointerdown', 'keydown']) addEventListener(kind, () => { ours = false; }, { once: true, passive: true });
-  for (const wait of [0, 120, 400]) setTimeout(() => ours && requestAnimationFrame(() => land(location.hash, 'instant')), wait);
+  const s = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+  if (!s) return;
+  const theirs = () => Math.abs(s.getBoundingClientRect().top - (parseFloat(getComputedStyle(root).scrollPaddingTop) || 0) - (parseFloat(getComputedStyle(s).scrollMarginTop) || 0)) < 2;
+  const again = () => theirs() && land(location.hash, 'instant');
+  requestAnimationFrame(() => { land(location.hash, 'instant'); addEventListener('scroll', again, { passive: true }); again(); });
+  setTimeout(() => removeEventListener('scroll', again), 1500);
 });
-
