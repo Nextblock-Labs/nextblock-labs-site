@@ -72,8 +72,9 @@ function landing(s) {
   if (s.id === 'top') return 0;
   if (s.classList.contains('blk') && innerWidth >= 1024) { const f = s.getBoundingClientRect(), h = innerWidth ? f.height : 0; a = f.top + h * .04; b = f.top + h * .78; }
   else { const r = (PARTS[s.id] || [':scope > *']).flatMap(q => [...s.querySelectorAll(q.startsWith(':') ? q : `:scope > ${q}`)]).filter(e => !e.classList.contains('nb')).map(e => e.getBoundingClientRect()).filter(r => r.height); a = Math.min(...r.map(r => r.top)); b = Math.max(...r.map(r => r.bottom)); }
-  if (innerWidth < 1024 && s.classList.contains('blk')) { const t = Math.max(...[...s.children].map(e => e.getBoundingClientRect().bottom)); return Math.max(0, scrollY + Math.min(Math.max(a - top, t - innerHeight + 24), a + 78 - top)); }   // block and its words both in view
-  const gap = b - a <= room - 32 ? (room - (b - a)) / 2 : Math.min(40, Math.max(16, room * .05));
+  const stacked = innerWidth < 1024 && s.classList.contains('blk');   // a phone: the block above its words
+  if (stacked) { b = Math.max(...[...s.children].map(e => e.getBoundingClientRect().bottom)); if (b - a > room) return Math.max(0, scrollY + Math.min(Math.max(a - top, b - innerHeight + 24), a + 78 - top)); }   // taller than the screen: block and its words both in view
+  const gap = stacked || b - a <= room - 32 ? (room - (b - a)) / 2 : Math.min(40, Math.max(16, room * .05));
   return Math.max(0, scrollY + a - top - gap);
 }
 const land = (hash, how) => { const s = hash.length > 1 && document.getElementById(hash.slice(1)); if (!s) return false; scrollTo({ top: landing(s), behavior: how }); return true; };
@@ -86,5 +87,11 @@ addEventListener('click', e => {
   land(l.hash, matchMedia('(prefers-reduced-motion:reduce)').matches ? 'instant' : 'smooth');
   const s = document.getElementById(l.hash.slice(1)); s.tabIndex = -1; s.focus({ preventScroll: true });
 });
-addEventListener('load', () => { if (location.hash) requestAnimationFrame(() => land(location.hash, 'instant')); });
+// Arriving by address: Safari can make its own jump after ours, so land again until the visitor takes over
+addEventListener('load', () => {
+  if (!location.hash) return;
+  let ours = true;
+  for (const kind of ['wheel', 'touchstart', 'pointerdown', 'keydown']) addEventListener(kind, () => { ours = false; }, { once: true, passive: true });
+  for (const wait of [0, 120, 400]) setTimeout(() => ours && requestAnimationFrame(() => land(location.hash, 'instant')), wait);
+});
 
