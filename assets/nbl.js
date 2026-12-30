@@ -74,8 +74,16 @@ if (input) {
     named.append(span);
     fit();
   };
-  $('#light').addEventListener('click', () => { light(); input.blur(); });
-  input.addEventListener('keydown', e => { if (e.key === 'Enter') { light(); input.blur(); } });
+  // on a phone the glass is above the box, often off the screen: go and show it
+  const lightAndShow = () => {
+    light();
+    input.blur();
+    const at = named.getBoundingClientRect();
+    if (!input.value.trim() || (at.top >= 70 && at.bottom <= innerHeight)) return;
+    named.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+  };
+  $('#light').addEventListener('click', lightAndShow);
+  input.addEventListener('keydown', e => { if (e.key === 'Enter') lightAndShow(); });
   addEventListener('resize', fit);
 }
 
