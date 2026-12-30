@@ -73,7 +73,7 @@ function landing(s) {
   if (s.classList.contains('blk') && innerWidth >= 1024) { const f = s.getBoundingClientRect(), h = innerWidth ? f.height : 0; a = f.top + h * .04; b = f.top + h * .78; }
   else { const r = (PARTS[s.id] || [':scope > *']).flatMap(q => [...s.querySelectorAll(q.startsWith(':') ? q : `:scope > ${q}`)]).filter(e => !e.classList.contains('nb')).map(e => e.getBoundingClientRect()).filter(r => r.height); a = Math.min(...r.map(r => r.top)); b = Math.max(...r.map(r => r.bottom)); }
   if (innerWidth < 1024 && s.classList.contains('blk')) { const t = Math.max(...[...s.children].map(e => e.getBoundingClientRect().bottom)); return Math.max(0, scrollY + Math.min(Math.max(a - top, t - innerHeight + 24), a + 78 - top)); }   // block and its words both in view
-  const gap = innerWidth >= 1024 && b - a <= room - 32 ? (room - (b - a)) / 2 : Math.min(40, Math.max(16, room * .05));
+  const gap = b - a <= room - 32 ? (room - (b - a)) / 2 : Math.min(40, Math.max(16, room * .05));
   return Math.max(0, scrollY + a - top - gap);
 }
 const land = (hash, how) => { const s = hash.length > 1 && document.getElementById(hash.slice(1)); if (!s) return false; scrollTo({ top: landing(s), behavior: how }); return true; };

@@ -342,7 +342,7 @@ function open(k, opener) {
   const at = opener.getBoundingClientRect();          // read before anything on the page changes
   press?.classList.add('press');
   history.pushState({ demo: k }, '');
-  const pressed = new Promise(done => { me.timer = setTimeout(done, 340); });
+  const pressed = new Promise(done => { me.timer = setTimeout(done, matchMedia('(prefers-reduced-motion:reduce)').matches ? 0 : 560); });
   const frame = () => new Promise(done => requestAnimationFrame(() => setTimeout(done)));
   // Three small steps, a frame apart, so a slow phone never gets one long stall:
   // draw it while the button is still going down, put it up, then zoom.
