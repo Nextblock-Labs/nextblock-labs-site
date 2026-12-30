@@ -69,7 +69,7 @@ const watch = new IntersectionObserver(list => {
 big.forEach(b => watch.observe(b));
 
 /* ---------- the menu lands each section where it looks right: centred under the menu when it fits, heading first when it is taller ---------- */
-const PARTS = { software: ['.sl', '.sr'], prices: ['h2', '.two'], questions: ['h2', 'div:last-child'] };
+const PARTS = { software: ['.sl', '.sr'], prices: ['h2', '.two'], questions: ['h2', 'div:last-child'], yours: ['h2', '.app'] };
 function landing(s) {
   const top = $('.bar').getBoundingClientRect().bottom, room = innerHeight - top;
   let a, b;

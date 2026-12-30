@@ -1,42 +1,10 @@
-// The logo blocks, the three demos, "type your name", the software jobs and the questions.
+// The three demos, the software jobs and the questions.
 // Nothing here sends, stores or fetches anything a visitor types.
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const root = document.documentElement;
 root.classList.add('js');
 const T = (en, hu) => root.lang === 'hu' ? hu : en;
-
-/* ---------- the logo: one press, one transform, the light changes at the deepest point ---------- */
-const lw = $('.lw');
-if (lw) {
-  // The finished still is on screen first. Only then are the moving layers fetched, and they take
-  // over unseen once every one is in. decode() can refuse a picture that did arrive, so arrival counts.
-  const arrived = i => i.decode().catch(() => i.complete && i.naturalWidth ? null : new Promise((yes, no) => { i.onload = yes; i.onerror = no; }));
-  arrived($('.st img', lw)).catch(() => {}).then(() => {
-    // the top is in: now everything further down loads behind it, so whoever gets there finds it finished
-    for (const i of $$('img[loading=lazy]')) i.loading = 'eager';
-    const layers = $('.layers', lw);
-    layers.append($('template.later', lw).content.cloneNode(true));
-    for (const hit of $$('.logo-hit', layers)) hit.addEventListener('click', () => press(+hit.dataset.k, hit));
-    return Promise.all($$('img', layers).map(arrived)).then(() => lw.classList.add('ready'));
-  }).catch(() => {});
-  const want = [false, false, false, false], up = [];
-  function press(k, hit) {
-    const block = $(`.gb.b${k}`, lw);
-    const on = want[k] = !want[k];
-    hit.setAttribute('aria-pressed', on);
-    clearTimeout(up[k]);
-    block.classList.remove('rel');
-    block.classList.add('down');
-    up[k] = setTimeout(() => {
-      $('.lt', block).classList.toggle('on', want[k]);
-      $(`.ref.b${k}`, lw).classList.toggle('on', want[k]);
-      block.classList.remove('down');
-      block.classList.add('rel');
-      up[k] = setTimeout(() => { block.classList.remove('rel'); }, 820);
-    }, 280);
-  }
-}
 
 /* ---------- software jobs ---------- */
 const jobs = $$('.jobs button'), panels = $$('.jb');
@@ -57,42 +25,6 @@ const fold = () => $$('details.q').forEach(d => {
 wide.addEventListener('change', fold);
 fold();
 $$('.q summary').forEach(s => s.addEventListener('click', e => { if (wide.matches) e.preventDefault(); }));
-
-/* ---------- type your name ---------- */
-const input = $('#your-name');
-if (input) {
-  const yours = $('#yours'), named = $('.named', yours);
-  const fit = () => {
-    const span = named.firstElementChild;
-    if (!span) return;
-    const frame = named.parentElement.clientWidth;
-    let size = frame * (wide.matches ? .065 : .116);
-    const fits = () => span.scrollWidth <= named.clientWidth && span.offsetHeight <= size * 2.2;
-    named.style.fontSize = `${size}px`;
-    while (!fits() && size > 7) named.style.fontSize = `${size -= 1}px`;
-  };
-  const light = () => {
-    const name = input.value.trim().slice(0, 24);
-    named.textContent = '';
-    yours.classList.toggle('lit', !!name);
-    if (!name) return;
-    const span = document.createElement('span');
-    span.textContent = name.replace(/\S{13,}/g, w => `${w.slice(0, Math.ceil(w.length / 2))}\u200b${w.slice(Math.ceil(w.length / 2))}`);
-    named.append(span);
-    fit();
-  };
-  // on a phone the glass is above the box, often off the screen: go and show it
-  const lightAndShow = () => {
-    light();
-    input.blur();
-    const at = named.getBoundingClientRect();
-    if (!input.value.trim() || (at.top >= 70 && at.bottom <= innerHeight)) return;
-    named.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
-  };
-  $('#light').addEventListener('click', lightAndShow);
-  input.addEventListener('keydown', e => { if (e.key === 'Enter') lightAndShow(); });
-  addEventListener('resize', fit);
-}
 
 /* ---------- the demos ---------- */
 // Positions are the design pack's demo/geometry.json: 1440 x 900 on a computer, 390 x 844 on a phone.
