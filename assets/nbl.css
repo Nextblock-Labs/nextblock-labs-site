@@ -671,7 +671,7 @@ h1{font-size:calc(74*var(--u))}
 .power>i i{width:32px;height:32px;border-radius:32px;background:#fff;transition:transform .2s}
 .power[aria-pressed=true]>i i{transform:translateX(26px)}
 .chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
-.chips button{min-height:44px;padding:4px 6px;border-radius:99px;font-size:15.5px;font-weight:600;line-height:1.15;background:#ffffff17;color:#f3fffd}
+.chips button{min-height:var(--press);padding:4px 6px;border-radius:99px;font-size:15.5px;font-weight:600;line-height:1.15;background:#ffffff17;color:#f3fffd}
 .app .chips button[aria-pressed=true]{background:linear-gradient(170deg,var(--al),var(--a));color:#03211f}
 .own{display:flex;flex-direction:column;gap:6px}
 .own[hidden]{display:none}
