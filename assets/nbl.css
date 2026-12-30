@@ -672,7 +672,7 @@ main.plain{padding-top:150px;padding-bottom:90px;min-height:60vh}
 .pressed.press{transition-duration:.32s}
 /* Mac text as light as in the approved pictures */
 html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
-/* 320 wide: a long label still fits, every button of a level alike */
-@media(max-width:359px){.btn:not(.sm):not(.mn){padding:0 14px;font-size:15px}}
+/* narrow phones: a long label still fits, every button of a level alike */
+@media(max-width:389px){.btn:not(.sm):not(.mn){padding:0 14px;font-size:15px}}
 /* the maker's credit: 44px to press, sits where the plain line did */
 .made a{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin:-11px 0}
