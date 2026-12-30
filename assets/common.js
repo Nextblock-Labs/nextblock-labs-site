@@ -66,8 +66,16 @@ big.forEach(b => watch.observe(b));
 
 /* ---------- the menu lands each section where it looks right: centred under the menu when it fits, heading first when it is taller ---------- */
 const PARTS = { software: ['.sl', '.sr'], prices: ['h2', '.two'], questions: ['h2', 'div:last-child'] };
+// the menu's height once it has its ground: read with its change switched off, never half way through it
+function barHeight() {
+  const b = $('.bar'), was = b.classList.contains('on');
+  b.style.transition = 'none'; b.classList.add('on');
+  const h = b.offsetHeight;
+  b.classList.toggle('on', was); b.offsetHeight; b.style.transition = '';
+  return h;
+}
 function landing(s) {
-  const top = $('.bar').getBoundingClientRect().top + ($('.bar').classList.contains('on') ? $('.bar').offsetHeight : 72), room = innerHeight - top;
+  const top = $('.bar').getBoundingClientRect().top + barHeight(), room = innerHeight - top;
   let a, b;
   if (s.id === 'top') return 0;
   if (s.classList.contains('blk') && innerWidth >= 1024) { const f = s.getBoundingClientRect(), h = innerWidth ? f.height : 0; a = f.top + h * .04; b = f.top + h * .78; }
