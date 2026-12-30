@@ -7,6 +7,7 @@ if (tank) {
   let redraw = () => {};
   for (const cube of tank.querySelectorAll('.ice')) {
     const k = +cube.dataset.k, hit = cube.querySelector('button');
+    hit.disabled = false;               // without this script a cube is a picture, not a button
     hit.addEventListener('click', () => {
       lit[k] = 1 - lit[k];
       hit.setAttribute('aria-pressed', !!lit[k]);
