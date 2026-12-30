@@ -2,7 +2,7 @@
 
 > You say it. We build it. You run it. Websites and software for one person, a small business or a big one. Every website comes with a Control App on your phone, so you can change it yourself.
 
-Websites and software. Manchester, UK.
+Websites and software, in English and Hungarian.
 
 ## Our work
 - [Carol Sapiano](https://carolsapiano.com): Poet. She sets her own price, from her phone.
@@ -41,7 +41,7 @@ We build software that does it for you.
 
 ## Questions
 - Can it take bookings or payments? Yes. Tell us on the call and it goes in your price.
-- Can it be in two languages? Yes. Tell us which ones.
+- Can it be in more than one language? Yes. Tell us which ones.
 - Can it have bigger text and a dark mode? Yes. We build both in when you want them. Carol’s has both.
 - Something else? Email us at shaz@nextblocklabs.com.
 

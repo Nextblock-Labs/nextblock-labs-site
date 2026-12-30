@@ -27,3 +27,64 @@ if (menu) {
     if (e.relatedTarget && !menu.contains(e.relatedTarget)) menu.open = false;
   });
 }
+
+// Shared by every page: the language switch and the menu that stays on screen
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], root = document.documentElement;
+/* ---------- ENG / HUN: the block slides across, then the same place on the page opens in the other language ---------- */
+const PLACE = 'nbl-place', spot = () => $$('main > section').find(s => s.getBoundingClientRect().bottom > innerHeight * .4) || $$('main > section').at(-1);
+for (const sw of $$('.lg')) sw.addEventListener('click', e => {
+  e.stopPropagation();                    // the phone menu stays open while the block slides
+  if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+  e.preventDefault();
+  if (sw.dataset.go) return;
+  sw.dataset.go = 1;
+  const all = $$('main > section'), s = spot(), r = s?.getBoundingClientRect();
+  try { sessionStorage.setItem(PLACE, JSON.stringify([all.indexOf(s), r ? -r.top / r.height : 0])); } catch {}
+  sw.classList.toggle('hu');
+  setTimeout(() => location.assign(sw.href), matchMedia('(prefers-reduced-motion:reduce)').matches ? 0 : 480);
+});
+try {
+  const p = JSON.parse(sessionStorage.getItem(PLACE)); sessionStorage.removeItem(PLACE);
+  const s = p && $$('main > section')[p[0]];
+  if (s && scrollY < 5) { const go = () => scrollTo({ top: s.offsetTop + p[1] * s.offsetHeight, behavior: 'instant' }); go(); addEventListener('load', go, { once: true }); }
+} catch {}
+// Back from the other language: the switch shows this page's language again
+addEventListener('pageshow', e => { if (e.persisted) $$('.lg').forEach(s => { delete s.dataset.go; s.classList.toggle('hu', root.lang === 'hu'); }); });
+
+/* ---------- the menu stays on screen; it gets its dark ground once the page moves under it ---------- */
+const bar = $('.bar');
+const ground = () => bar.classList.toggle('on', scrollY > 24);
+addEventListener('scroll', ground, { passive: true });
+ground();
+// The menu's call button shows only while no big one is on screen
+const seen = new Set(), big = $$('main .btn.a[href*="outlook.office.com"]');
+const watch = new IntersectionObserver(list => {
+  for (const e of list) seen[e.isIntersecting ? 'add' : 'delete'](e.target);
+  bar.classList.toggle('solo', seen.size > 0);
+}, { rootMargin: '-60px 0px 0px' });
+big.forEach(b => watch.observe(b));
+
+/* ---------- the menu lands each section where it looks right: centred under the menu when it fits, heading first when it is taller ---------- */
+const PARTS = { software: ['.sl', '.sr'], prices: ['h2', '.two'], questions: ['h2', 'div:last-child'] };
+function landing(s) {
+  const top = $('.bar').getBoundingClientRect().top + ($('.bar').classList.contains('on') ? $('.bar').offsetHeight : 72), room = innerHeight - top;
+  let a, b;
+  if (s.id === 'top') return 0;
+  if (s.classList.contains('blk') && innerWidth >= 1024) { const f = s.getBoundingClientRect(), h = innerWidth ? f.height : 0; a = f.top + h * .04; b = f.top + h * .78; }
+  else { const r = (PARTS[s.id] || [':scope > *']).flatMap(q => [...s.querySelectorAll(q.startsWith(':') ? q : `:scope > ${q}`)]).filter(e => !e.classList.contains('nb')).map(e => e.getBoundingClientRect()).filter(r => r.height); a = Math.min(...r.map(r => r.top)); b = Math.max(...r.map(r => r.bottom)); }
+  if (innerWidth < 1024 && s.classList.contains('blk')) { const t = Math.max(...[...s.children].map(e => e.getBoundingClientRect().bottom)); return Math.max(0, scrollY + Math.min(Math.max(a - top, t - innerHeight + 24), a + 78 - top)); }   // block and its words both in view
+  const gap = innerWidth >= 1024 && b - a <= room - 32 ? (room - (b - a)) / 2 : Math.min(40, Math.max(16, room * .05));
+  return Math.max(0, scrollY + a - top - gap);
+}
+const land = (hash, how) => { const s = hash.length > 1 && document.getElementById(hash.slice(1)); if (!s) return false; scrollTo({ top: landing(s), behavior: how }); return true; };
+addEventListener('click', e => {
+  const l = e.target.closest?.('a[href*="#"]');
+  if (!l || e.metaKey || e.ctrlKey || e.shiftKey || l.pathname !== location.pathname || !document.getElementById(l.hash.slice(1))) return;
+  e.preventDefault();
+  if (l.hash !== location.hash) history.pushState(null, '', l.hash);
+  const m = $('.menu'); if (m) m.open = false;
+  land(l.hash, matchMedia('(prefers-reduced-motion:reduce)').matches ? 'instant' : 'smooth');
+  const s = document.getElementById(l.hash.slice(1)); s.tabIndex = -1; s.focus({ preventScroll: true });
+});
+addEventListener('load', () => { if (location.hash) requestAnimationFrame(() => land(location.hash, 'instant')); });
+

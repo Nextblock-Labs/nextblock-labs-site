@@ -4,6 +4,7 @@ const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const root = document.documentElement;
 root.classList.add('js');
+const T = (en, hu) => root.lang === 'hu' ? hu : en;
 
 /* ---------- the logo: one press, one transform, the light changes at the deepest point ---------- */
 const lw = $('.lw');
@@ -25,12 +26,15 @@ if (lw) {
     const on = want[k] = !want[k];
     hit.setAttribute('aria-pressed', on);
     clearTimeout(up[k]);
+    block.classList.remove('rel');
     block.classList.add('down');
     up[k] = setTimeout(() => {
       $('.lt', block).classList.toggle('on', want[k]);
       $(`.ref.b${k}`, lw).classList.toggle('on', want[k]);
       block.classList.remove('down');
-    }, 130);
+      block.classList.add('rel');
+      up[k] = setTimeout(() => { block.classList.remove('rel'); }, 820);
+    }, 280);
   }
 }
 
@@ -38,8 +42,11 @@ if (lw) {
 const jobs = $$('.jobs button'), panels = $$('.jb');
 jobs.forEach((b, i) => b.addEventListener('click', () => {
   jobs.forEach((o, j) => o.setAttribute('aria-pressed', i === j));
-  panels.forEach((p, j) => p.classList.toggle('on', i === j));
+  panels.forEach((p, j) => { p.classList.remove('play'); p.classList.toggle('on', i === j); });
+  void panels[i].offsetWidth;            // so the story starts from its beginning each time
+  panels[i].classList.add('play');
 }));
+if (panels.length) new IntersectionObserver((list, o) => { if (list.some(e => e.isIntersecting)) { o.disconnect(); $('.jb.on').classList.add('play'); } }, { threshold: .35 }).observe(panels[0].parentElement);
 
 /* ---------- questions: folded on a phone, open on a computer ---------- */
 const wide = matchMedia('(min-width:1024px)');
@@ -89,8 +96,8 @@ if (input) {
 
 /* ---------- the demos ---------- */
 // Positions are the design pack's demo/geometry.json: 1440 x 900 on a computer, 390 x 844 on a phone.
-const DESK = { w: 1440, h: 900, hole: [58, 56, 988, 828], title: [1205, 112, 34], sub: [1205, 152, 17], label: [1076, 23], visit: [1205, 776, 17, 234, 52], tip: [64, 38, 19.5] };
-const PHONE = { w: 390, h: 844, hole: [12, 52, 378, 462], title: [195, 506, 26], label: [46, 19], visit: [195, 820, 16, 234, 44], tip: [30, 27, 16] };
+const DESK = { w: 1440, h: 900, hole: [58, 56, 988, 828], title: [1205, 112, 34], sub: [1205, 152, 17], label: [1076, 23], visit: [1205, 776, 17, 234, 52], tip: [42, 42, 19.5] };
+const PHONE = { w: 390, h: 844, hole: [12, 52, 378, 322], title: [195, 506, 26], label: [46, 19], visit: [195, 820, 16, 234, 44], tip: [30, 27, 16] };
 const knob = (x, y, w, h) => [x, y, w, h];
 const DEMOS = {
   carol: {
@@ -131,7 +138,7 @@ const SITE = { carol: 'carol', tnb: 'tnb', why: 'why' };
 
 let sites, current = null;
 const warm = [];   // held, so the decoded demo pictures stay ready
-const loadSites = () => sites || (sites = import('./demo-sites.js').then(m => m.default));
+const loadSites = () => sites || (sites = Promise.all([import('./demo-sites.js'), import('./kits.js')]).then(([m, q]) => ({ ...m.default, kits: q.default })));
 
 const el = (tag, cls, parent, text) => {
   const e = document.createElement(tag);
@@ -155,35 +162,27 @@ const words = (parent, cls, x, y, size, text, weight = 600) => {
 function build(k, markup) {
   const d = DEMOS[k], tall = innerWidth / innerHeight < 1.1;
   const g = tall ? PHONE : DESK, view = tall ? 'phone' : 'desk';
-  const dlg = el('dialog', `demo d-${d.slab}`, document.body);
+  const dlg = el('dialog', `demo clean d-${d.slab}`, document.body);
   dlg.setAttribute('aria-label', `${d.name} demo`);
   const stage = el('div', tall ? 'stage tall' : 'stage', dlg);
   place(stage, 0, 0, g.w, g.h);
   const box = el('div', 'slabbox', stage);
   place(box, 0, 0, g.w, g.h);
-  if (!tall) box.style.transform = 'translate(54px,67.5px) scale(.925)';
+  if (!tall) box.style.transform = 'translate(-17.5px,26.5px) scale(1.026)';
 
   // the website, under the slab, showing through its hole
   const [x0, y0, x1, y1] = g.hole, pd = d.pad;
   const win = el('div', `dw w-s${tall ? 'p' : 'd'}_${SITE[k]}`, box);
-  place(win, x0 - pd, y0 - pd, x1 - x0 + 2 * pd, y1 - y0 + 2 * pd);
-  win.style.padding = `${pd}px`;
+  place(win, x0, y0, x1 - x0, y1 - y0);
   win.style.background = d.bg;
   const move = el('div', 'dw-in', win), page = el('div', 'dw-page', move);
   page.innerHTML = markup[`s${tall ? 'p' : 'd'}_${k}`];
   const holeH = y1 - y0;
 
-  const slab = el('picture', 'slab', box);
-  const source = el('source', '', slab);
-  source.type = 'image/avif';
-  source.srcset = `/assets/p/slab-${tall ? 'p' : 'd'}-${d.slab}.avif`;
-  el('img', '', slab).src = `/assets/p/slab-${tall ? 'p' : 'd'}-${d.slab}.webp`;
-  $('img', slab).alt = '';
-
-  words(box, 't mid', g.title[0], g.title[1], g.title[2], 'Control App');
-  if (g.sub) words(box, 't mid', g.sub[0], g.sub[1], g.sub[2], d.sub, 500);
-  const tip = words(stage, 'tip t', g.tip[0], g.tip[1], g.tip[2], tall ? 'Demo. Press anything.' : 'Demo. Press anything and watch the website change.', tall ? 600 : 500);
-  tip.style.pointerEvents = 'auto';
+  const tip = words(stage, 'tip t', g.tip[0], g.tip[1], g.tip[2], tall ? T('Try the Control App', 'Próbáld ki az irányító appot') : T('This is their Control App. Press things and watch the website change.', 'Ez az ő irányító appjuk. Nyomkodd, és nézd, hogyan változik a weboldal.'), tall ? 600 : 500);
+  const holder = el('div', tall ? 'kitbox' : 'kitbox phone-case', stage), inn = el('div', tall ? '' : 'phone-in', holder);
+  inn.innerHTML = markup.kits[k];
+  const kit = inn.firstElementChild;
 
   // move the website to what changed and light it in the block's material
   const show = (target, keep) => {
@@ -240,92 +239,61 @@ function build(k, markup) {
     return n;
   }
 
-  for (const c of d[view]) {
-    words(box, 't', g.label[0], c.y, g.label[1], c.label);
-    if (c.kind === 'count') {
-      const b = place(el('button', 'ctl', box), ...c.row);
-      b.type = 'button';
-      let left = c.start ?? d.said.length, sent = 0;
-      const num = place(el('span', 'num', box, left), ...c.knob);
-      Object.assign(num.style, { fontSize: `${g.label[1]}px`, color: 'var(--num)', background: 'var(--knob)' });
-      const name = () => b.setAttribute('aria-label', `${c.label} ${left}`);
-      name();
-      b.addEventListener('click', () => {
-        if (c.act === 'free') {
-          site.start.classList.add('lit');
-          show(site.start, false);
-          return;
-        }
-        if (!left) return;
-        const n = site.says(d.said[sent++]);
-        num.textContent = --left;
-        name();
-        show(n, true);
-      });
-    } else if (c.kind === 'price') {
-      const p = d.price;
-      let v = p.start;
-      const value = words(box, 't mid', c.value[0], c.value[1], c.value[2], `£${v}`, 650);
-      value.setAttribute('aria-live', 'polite');
-      for (const [dir, r, label] of [[-1, c.minus, 'Lower the price'], [1, c.plus, 'Raise the price']]) {
-        const [x, y, w, h] = r;
-        const b = place(el('button', 'ctl', box), x - 30, y - 18, w + 60, h + 36);   // big enough for a thumb when the stage is small
-        b.type = 'button';
-        b.setAttribute('aria-label', `${label}: ${c.label}`);
-        const s = place(el('span', `sign ${dir > 0 ? 'plus' : 'minus'}`, box), x, y, w, h);
-        Object.assign(s.style, { color: 'var(--num)', background: 'var(--knob)', borderRadius: '50%' });
-        el('i', '', s);
-        if (dir > 0) el('i', '', s);
-        b.addEventListener('click', () => {
-          v = Math.min(p.max, Math.max(p.min, v + dir * p.step));
-          value.textContent = site.price.textContent = `£${v}`;
-          site.price.style.visibility = '';
-          show(site.price, true);
-        });
-      }
-    } else {
-      const b = place(el('button', 'ctl', box), ...c.row);
-      b.type = 'button';
-      b.setAttribute('role', 'switch');
-      b.setAttribute('aria-checked', 'true');
-      b.setAttribute('aria-label', c.label);
-      const [x, y, w, h] = c.well;
-      const sw = place(el('span', 'sw', box), x, y, w, h);
-      sw.style.setProperty('--run', `${w - h}px`);
-      el('i', '', sw);
-      b.addEventListener('click', () => {
-        const on = b.getAttribute('aria-checked') !== 'true';
-        b.setAttribute('aria-checked', on);
-        if (c.act === 'orders') {
-          site.order.textContent = on ? site.orderWords : 'Not taking orders just now';
-          site.order.classList.toggle('order-off', !on);
-          site.order.setAttribute('aria-disabled', !on);
-          show(site.order, true);
-        } else if (c.act === 'join') {
-          site.join.textContent = on ? site.joinWords : 'Opening soon';
-          site.join.classList.toggle('off', !on);
-          show(site.join, true);
-        } else {
-          page.classList.toggle('no-deal', !on);
-          move.style.transform = 'translateY(0)';
-          $$('.glow-ring', page).forEach(r => r.remove());
-          place(el('i', 'glow-ring', page), 4, 4, page.offsetWidth - 8, tall ? 40 : 50);
-        }
-      });
-    }
+  // ---- the remote: every control on it does its job, on this screen only
+  const sub = $('.k-card', kit), first = sub.innerHTML, p = d.price || { start: 0, step: 0, min: 0, max: 0 };
+  let v = p.start, said = 0;
+  const used = () => kit.classList.add('used');
+  const DONE = { carol: ['Order accepted', () => `Jo gets the PayPal link for £${v}.`, 'Jo has been told no', () => 'A kind message has gone to Jo.'], tnb: ['Answered', () => 'The member has your reply.', 'Left for later', () => 'It will be here when you come back.'], why: ['Reply sent', () => 'Anna has your answer.', 'Marked as read', () => 'It is in your list.'] }[k];
+  const prices = () => $$('[data-price]', kit).forEach(e => { e.textContent = `£${v}`; });
+  const wire = () => { prices(); $('.k-main', sub).addEventListener('click', () => card(0)); $('.k-second', sub).addEventListener('click', () => card(2)); };
+  function card(n) {
+    used();
+    sub.innerHTML = '<div class="k-done"><span class="k-tick" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M5.500 12.500 10 17l8.500-9.500"/></svg></span><div><p class="k-kind">Sample, nothing was sent</p><p class="k-what"></p><p class="k-det"></p></div></div><button type="button" class="k-again">Show it again</button>';
+    $('.k-what', sub).textContent = DONE[n]; $('.k-det', sub).textContent = DONE[n + 1]();
+    const again = $('.k-again', sub); again.focus({ preventScroll: true });
+    again.addEventListener('click', () => { sub.innerHTML = first; wire(); $('.k-main', sub).focus({ preventScroll: true }); });
   }
-
-  const [vx, vy, vs, vw, vh] = g.visit;
-  const a = place(el('a', 'visit', box, 'Visit the real site'), vx, vy, vw, vh);
-  a.href = d.url;
-  a.target = '_blank';
-  a.rel = 'noopener noreferrer';
-  a.style.fontSize = `${vs}px`;
+  wire();
+  for (const b of $$('[data-step]', kit)) b.addEventListener('click', () => {
+    const dir = +b.dataset.step, was = v; used();
+    v = Math.min(p.max, Math.max(p.min, v + dir * p.step)); prices();
+    if (v !== was) { const o = $('output', kit); o.classList.remove('up', 'dn'); void o.offsetWidth; o.classList.add(dir > 0 ? 'up' : 'dn'); }
+    site.price.textContent = `${k === 'why' ? 'Compass ' : ''}£${v}`; site.price.style.visibility = ''; show(site.price, true);
+  });
+  for (const b of $$('.k-chip', kit)) b.addEventListener('click', () => {
+    used(); $$('.k-chip', kit).forEach(c => c.setAttribute('aria-pressed', c === b));
+    const on = b.dataset.banner; page.classList.toggle('no-deal', !on); move.style.transform = 'translateY(0)'; $$('.glow-ring', page).forEach(r => r.remove());
+    if (on) { page.firstElementChild.textContent = on; place(el('i', 'glow-ring', page), 4, 4, page.offsetWidth - 8, tall ? 40 : 50); }
+  });
+  for (const b of $$('.k-tile', kit)) b.addEventListener('click', () => {
+    used();
+    if (b.classList.contains('k-sw')) {
+      const on = b.getAttribute('aria-checked') !== 'true'; b.setAttribute('aria-checked', on); $('.k-s', b).textContent = on ? b.dataset.on : b.dataset.off;
+      if (k === 'carol') { site.order.textContent = on ? site.orderWords : 'Not taking orders just now'; site.order.classList.toggle('order-off', !on); show(site.order, true); }
+      else if (k === 'why') { site.join.textContent = on ? site.joinWords : (tall ? 'Soon' : 'Opening soon'); site.join.classList.toggle('off', !on); show(site.join, true); }
+      else { site.start.classList.toggle('shut', !on); site.start.textContent = on ? (tall ? 'Start free' : '') : 'Back soon'; show(site.start, true); }
+      return;
+    }
+    const n = $('.k-count', b), left = n ? +n.textContent - 1 : 0;
+    if (n) { if (left > 0) n.textContent = left; else { n.remove(); $('.k-s', b).textContent = 'All on the site'; } }
+    if (k === 'tnb') {
+      let t = $('.tick', page);
+      if (!t) { t = el('p', 'tick', null); el('b', '', t); el('span', '', t); if (tall) $('.rest', page).firstElementChild.after(t); else { $('.rest', page).append(t); t.style.top = '100px'; } }
+      t.firstChild.textContent = 'Sample'; t.lastChild.textContent = said++ % 2 ? 'Your next headline' : 'Your headline goes here'; show(t, true);
+    } else if (said < d.said.length) show(site.says(d.said[said++]), true);
+    else { const L = $$('.said', page); show(L[L.length - 1], true); }
+  });
+  if (k === 'tnb') page.classList.add('no-deal');
+  if (tall && k === 'carol') { show(site.price, true); $$('.glow-ring', page).forEach(r => r.remove()); }   // her price is in view from the start
+  const a = el('a', 'k-real', null, T('Visit the real site', 'Az igazi oldal'));
+  if (tall) kit.append(a);
+  const go = el('a', 'golink', stage, T('Visit the real site', 'Az igazi oldal'));
+  for (const l of [a, go]) { l.href = d.url; l.target = '_blank'; l.rel = 'noopener noreferrer'; }
 
   const x = el('button', 'x', dlg);
   x.type = 'button';
   x.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
-  x.append('Close');
+  x.append(T('Close', 'Bezár'));
   x.addEventListener('click', requestClose);
 
   // one scale for the whole stage, centred; Close keeps a thumb-sized height whatever the scale
@@ -334,14 +302,15 @@ function build(k, markup) {
     const left = (W - g.w * s) / 2, top = (H - g.h * s) / 2;
     stage.style.transform = `translate(${left}px,${top}px) scale(${s})`;
     const hh = Math.max(44, (tall ? 44 : 50) * s), ww = tall ? Math.max(92, 96 * s) : Math.max(104, 131 * s);
-    place(x, left + (tall ? 274 : 1245) * s - (ww - (tall ? 96 : 131) * s), Math.max(4, top + (tall ? 5 : 13) * s), ww, hh);
+    place(x, left + (tall ? 274 : 1277) * s - (ww - (tall ? 96 : 131) * s), Math.max(4, top + (tall ? 5 : 13) * s), ww, hh);
     x.style.fontSize = `${Math.max(16, (tall ? 18 : 20) * s)}px`;
   };
 
   dlg.addEventListener('cancel', e => { e.preventDefault(); requestClose(); });
   dlg.addEventListener('close', () => { if (current?.dlg === dlg) requestClose(); });
   dlg.addEventListener('keydown', e => { if (e.key === 'Escape') { e.preventDefault(); requestClose(); } });
-  return { dlg, size, tall, focus: x };
+  dlg.tabIndex = -1;
+  return { dlg, size, focus: dlg };
 }
 
 function requestClose() {
@@ -373,7 +342,7 @@ function open(k, opener) {
   const at = opener.getBoundingClientRect();          // read before anything on the page changes
   press?.classList.add('press');
   history.pushState({ demo: k }, '');
-  const pressed = new Promise(done => { me.timer = setTimeout(done, 180); });
+  const pressed = new Promise(done => { me.timer = setTimeout(done, 340); });
   const frame = () => new Promise(done => requestAnimationFrame(() => setTimeout(done)));
   // Three small steps, a frame apart, so a slow phone never gets one long stall:
   // draw it while the button is still going down, put it up, then zoom.
@@ -412,8 +381,10 @@ addEventListener('popstate', () => { if (current && !history.state?.demo) teardo
 for (const tap of $$('[data-demo]')) {
   tap.setAttribute('role', 'button');
   tap.removeAttribute('target');
+  tap.removeAttribute('href');           // one press, one thing: the demo opens here and nothing opens elsewhere
+  tap.tabIndex = 0;
   tap.addEventListener('click', e => { e.preventDefault(); open(tap.dataset.demo, tap); });
-  tap.addEventListener('keydown', e => { if (e.key === ' ') { e.preventDefault(); tap.click(); } });
+  tap.addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); tap.click(); } });
 }
 // History restores the scroll of a reload only when asked to; put it back for ordinary visits.
 addEventListener('pagehide', () => { if (!current) history.scrollRestoration = 'auto'; });
@@ -427,8 +398,8 @@ addEventListener('load', () => {
     const v = innerWidth / innerHeight < 1.1 ? 'p' : 'd';
     const markup = await loadSites();
     for (const font of ['400 16px dSp', '500 16px dSp', '400 16px dDM', '800 16px dM', '400 16px dI', '400 16px dJ']) document.fonts.load(font);
-    const wanted = ['wax', 'stone', 'sand'].map(m => `/assets/p/slab-${v}-${m}.avif`);
-    for (const [k, html] of Object.entries(markup)) if (k.startsWith(`s${v}_`)) wanted.push(...[...html.matchAll(/src='([^']+)'/g)].map(x => x[1]));
+    const wanted = [];
+    for (const [k, html] of Object.entries(markup)) if (typeof html === 'string' && k.startsWith(`s${v}_`)) wanted.push(...[...html.matchAll(/src='([^']+)'/g)].map(x => x[1]));
     for (const src of wanted) {                // one at a time, so it never gets in a press's way
       const i = new Image();
       i.src = src;
@@ -437,3 +408,9 @@ addEventListener('load', () => {
     }
   });
 });
+
+/* ---------- how it works: each block lights when it comes into view, one after another ---------- */
+const lamp = new IntersectionObserver(list => {
+  for (const e of list) if (e.isIntersecting) { lamp.unobserve(e.target); setTimeout(() => e.target.classList.add('lit'), wide.matches ? $$('.steps li').indexOf(e.target) * 650 : 150); }
+}, { threshold: .6 });
+$$('.steps li').forEach(l => lamp.observe(l));
