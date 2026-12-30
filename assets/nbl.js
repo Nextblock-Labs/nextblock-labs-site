@@ -12,6 +12,8 @@ if (lw) {
   // over unseen once every one is in. decode() can refuse a picture that did arrive, so arrival counts.
   const arrived = i => i.decode().catch(() => i.complete && i.naturalWidth ? null : new Promise((yes, no) => { i.onload = yes; i.onerror = no; }));
   arrived($('.st img', lw)).catch(() => {}).then(() => {
+    // the top is in: now everything further down loads behind it, so whoever gets there finds it finished
+    for (const i of $$('img[loading=lazy]')) i.loading = 'eager';
     const layers = $('.layers', lw);
     layers.append($('template.later', lw).content.cloneNode(true));
     for (const hit of $$('.logo-hit', layers)) hit.addEventListener('click', () => press(+hit.dataset.k, hit));
@@ -68,7 +70,7 @@ if (input) {
     yours.classList.toggle('lit', !!name);
     if (!name) return;
     const span = document.createElement('span');
-    span.textContent = name;
+    span.textContent = name.replace(/\S{13,}/g, w => `${w.slice(0, Math.ceil(w.length / 2))}\u200b${w.slice(Math.ceil(w.length / 2))}`);
     named.append(span);
     fit();
   };
@@ -205,6 +207,7 @@ function build(k, markup) {
       site.join = el('span', 'join', page, 'Join the waitlist');
       site.price = el('span', 'cost', page, '£19');
     }
+    site.price.style.visibility = 'hidden';
     site.joinWords = site.join.textContent;
     site.says = text => {
       const n = saying(text);
@@ -268,6 +271,7 @@ function build(k, markup) {
         b.addEventListener('click', () => {
           v = Math.min(p.max, Math.max(p.min, v + dir * p.step));
           value.textContent = site.price.textContent = `£${v}`;
+          site.price.style.visibility = '';
           show(site.price, true);
         });
       }
@@ -329,7 +333,7 @@ function build(k, markup) {
   dlg.addEventListener('cancel', e => { e.preventDefault(); requestClose(); });
   dlg.addEventListener('close', () => { if (current?.dlg === dlg) requestClose(); });
   dlg.addEventListener('keydown', e => { if (e.key === 'Escape') { e.preventDefault(); requestClose(); } });
-  return { dlg, size, focus: x };
+  return { dlg, size, tall, focus: x };
 }
 
 function requestClose() {
@@ -345,7 +349,7 @@ function teardown() {
   clearTimeout(c.timer);
   c.press?.classList.remove('press');
   if (c.dlg) {
-    removeEventListener('resize', c.size);
+    removeEventListener('resize', c.resize);
     c.dlg.close();
     c.dlg.remove();
   }
@@ -376,7 +380,18 @@ function open(k, opener) {
     made.dlg.style.transformOrigin = `${at.x + at.width / 2}px ${at.y + at.height / 2}px`;
     made.dlg.showModal();
     made.size();
-    addEventListener('resize', made.size);
+    me.resize = () => {
+      if (innerWidth / innerHeight < 1.1 === me.tall) return me.size();
+      const old = me.dlg;
+      Object.assign(me, build(k, markup));
+      old.close();
+      old.remove();
+      me.dlg.classList.add('shown');
+      me.dlg.showModal();
+      me.size();
+      me.focus.focus({ preventScroll: true });
+    };
+    addEventListener('resize', me.resize);
     made.focus.focus({ preventScroll: true });
     await frame();
     made.dlg.classList.add('shown');
