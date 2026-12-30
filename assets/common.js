@@ -51,9 +51,13 @@ try {
 // Back from the other language: the switch shows this page's language again
 addEventListener('pageshow', e => { if (e.persisted) $$('.lg').forEach(s => { delete s.dataset.go; s.classList.toggle('hu', root.lang === 'hu'); }); });
 
-/* ---------- the menu stays on screen; it gets its dark ground once the page moves under it ---------- */
+/* ---------- the menu stays on screen; its frosting follows the scroll, full at 32px ---------- */
 const bar = $('.bar');
-const ground = () => bar.classList.toggle('on', scrollY > 24);
+const ground = () => {
+  const k = Math.min(1, Math.max(0, scrollY / 32));
+  bar.style.setProperty('--k', k);
+  bar.classList.toggle('on', k > 0);
+};
 addEventListener('scroll', ground, { passive: true });
 ground();
 // The menu's call button shows only while no big one is on screen
@@ -66,16 +70,8 @@ big.forEach(b => watch.observe(b));
 
 /* ---------- the menu lands each section where it looks right: centred under the menu when it fits, heading first when it is taller ---------- */
 const PARTS = { software: ['.sl', '.sr'], prices: ['h2', '.two'], questions: ['h2', 'div:last-child'] };
-// the menu's height once it has its ground: read with its change switched off, never half way through it
-function barHeight() {
-  const b = $('.bar'), was = b.classList.contains('on');
-  b.style.transition = 'none'; b.classList.add('on');
-  const h = b.offsetHeight;
-  b.classList.toggle('on', was); b.offsetHeight; b.style.transition = '';
-  return h;
-}
 function landing(s) {
-  const top = $('.bar').getBoundingClientRect().top + barHeight(), room = innerHeight - top;
+  const top = $('.bar').getBoundingClientRect().bottom, room = innerHeight - top;
   let a, b;
   if (s.id === 'top') return 0;
   if (s.classList.contains('blk') && innerWidth >= 1024) { const f = s.getBoundingClientRect(), h = innerWidth ? f.height : 0; a = f.top + h * .04; b = f.top + h * .78; }
